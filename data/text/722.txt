@@ -240,7 +240,7 @@ Scatters Speed-lowering\ncotton fluff when hit.
 This Pokémon’s\nmoves cannot be redirected.
 Bounces back\nstat-lowering effects.
 Catches prey via Surf or Dive\nand spits it out when hit.
-This Pokémon’s moves\ncannot be redirected.
+Moves ignore redirection\nand substitutes.
 Boosts Speed drastically\nif hit by Fire or Water.
 Powers up own sound moves.\nResists other sound moves.
 Creates a sandstorm\nwhen hit by an attack.

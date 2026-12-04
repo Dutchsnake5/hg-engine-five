@@ -1,5 +1,5 @@
-// Test: Curious Medicine - silent without stat changes
-// Curious Medicine does nothing when the partner has no stat changes.
+// Test: Curious Medicine - shows its message even when the partner has no stat changes (Showdown)
+// Showdown clears every adjacent ally's boosts and always prints -clearboost (data/abilities.ts curiousmedicine).
 #include "../../battle_tests.h"
 BEGIN_TEST
 {
@@ -124,7 +124,8 @@ BEGIN_TEST
     },
     .expectations = {
         { .expectationType = EXPECTATION_TYPE_MESSAGE, .expectationValue.message = "Go! Slowking!" },
-        { .expectationType = EXPECTATION_TYPE_MESSAGE_DOES_NOT_CONTAIN, .expectationValue.message = "Curious Medicine" },
+        { .expectationType = EXPECTATION_TYPE_MESSAGE, .expectationValue.message = "Slowking's Curious Medicine" },
+        { .expectationType = EXPECTATION_TYPE_MESSAGE, .expectationValue.message = "Scizor's stat changes were removed!" },
     }
 }
 END_TEST

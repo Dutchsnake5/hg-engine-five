@@ -328,13 +328,14 @@
     .long \val
     .endm
 
-    .macro ChangeStatStage arg_0, arg_1, arg_2, arg_3, arg_4, mirrorArmorAddress
+    .macro ChangeStatStage arg_0, arg_1, arg_2, arg_3, arg_4, abilityBlockNoPopupAddress, mirrorArmorAddress
     .long 51
-    .long (((\arg_0 - .) / 4) - 6)
-    .long (((\arg_1 - .) / 4) - 5)
-    .long (((\arg_2 - .) / 4) - 4)
-    .long (((\arg_3 - .) / 4) - 3)
-    .long (((\arg_4 - .) / 4) - 2)
+    .long (((\arg_0 - .) / 4) - 7)
+    .long (((\arg_1 - .) / 4) - 6)
+    .long (((\arg_2 - .) / 4) - 5)
+    .long (((\arg_3 - .) / 4) - 4)
+    .long (((\arg_4 - .) / 4) - 3)
+    .long (((\abilityBlockNoPopupAddress - .) / 4) - 2)
     .long (((\mirrorArmorAddress - .) / 4) - 1)
     .endm
 
@@ -1367,9 +1368,10 @@
     .long (((\arg_4 - .) / 4) - 1)
     .endm
 
-    .macro SetAbilityActivatedFlag arg_0
+    .macro SetAbilityActivatedFlag arg_0, arg_1
     .long 250
     .long \arg_0
+    .long \arg_1
     .endm
 
     .macro SwitchInAbilityCheck arg_0
@@ -1548,10 +1550,11 @@
     .long (((\arg_0 - .) / 4) - 1)
     .endm
 
-    .macro TryCureStatusBerry arg_0, arg_1
+    .macro TryEatBerry arg_0, arg_1, arg_2
     .long 283
     .long \arg_0
-    .long (((\arg_1 - .) / 4) - 1)
+    .long \arg_1
+    .long (((\arg_2 - .) / 4) - 1)
     .endm
 
     .macro BatchUpdateHealthBar
@@ -1664,13 +1667,27 @@
     .long (((\arg_1 - .) / 4) - 1)
     .endm
 
-    .macro TryEatHpBerry arg_0, arg_1
+    .macro TryClearUnnerve arg_0, arg_1
     .long 304
     .long \arg_0
     .long (((\arg_1 - .) / 4) - 1)
     .endm
 
-    .equ BASE_ENGINE_BTL_SCR_CMDS_MAX, 304
+    .macro TryActivateSymbiosis arg_0
+    .long 305
+    .long (((\arg_0 - .) / 4) - 1)
+    .endm
+
+    .macro RestoreBoosterEnergyBattler
+    .long 306
+    .endm
+
+    .macro TrySetSyrupBomb arg_0
+    .long 307
+    .long (((\arg_0 - .) / 4) - 1)
+    .endm
+
+    .equ BASE_ENGINE_BTL_SCR_CMDS_MAX, 307
 
     // .macro YourCustomCommand
     // .long (BASE_ENGINE_BTL_SCR_CMDS_MAX + 1)

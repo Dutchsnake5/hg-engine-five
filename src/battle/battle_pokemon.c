@@ -283,7 +283,7 @@ s32 Party_GetIllusionImitatedIndex(struct Party *party, s32 illusionIndex)
 void ClientPokemonEncount(void *bw, struct CLIENT_PARAM *cp)
 {
     struct POKEMON_ENCOUNT_PARAM *pep = (struct POKEMON_ENCOUNT_PARAM *)&cp->client_buffer[0];
-    u32 side = cp->client_no, newform, newmon, newshiny;
+    u32 side = cp->client_no, newform, newmon, newshiny, newsex;
     struct Party *party = BattleWorkPokePartyGet(bw, side);
     u32 count = party->count;
 
@@ -307,11 +307,13 @@ void ClientPokemonEncount(void *bw, struct CLIENT_PARAM *cp)
         newmon = GetMonData(Party_GetMonByIndex(party, illusionIndex), MON_DATA_SPECIES, NULL);
         newform = GetMonData(Party_GetMonByIndex(party, illusionIndex), MON_DATA_FORM, NULL);
         newshiny = MonIsShiny(Party_GetMonByIndex(party, illusionIndex));
+        newsex = GetMonData(Party_GetMonByIndex(party, illusionIndex), MON_DATA_GENDER, NULL);
 
         if (newmon != pep->monsno || newform != pep->form_no) {
             pep->monsno = newmon;
             pep->form_no = newform;
             pep->rare = newshiny;
+            pep->sex = newsex;
 
             gIllusionStruct.illusionClient[SanitizeClientForTeamAccess(bw, side)] = side;
             if (!(gIllusionStruct.isSideInIllusion & No2Bit(SanitizeClientForTeamAccess(bw, side)))) {
@@ -335,7 +337,7 @@ void ClientPokemonEncount(void *bw, struct CLIENT_PARAM *cp)
 void ClientPokemonEncountAppear(void *bw, struct CLIENT_PARAM *cp)
 {
     struct POKEMON_APPEAR_PARAM *pap = (struct POKEMON_APPEAR_PARAM *)&cp->client_buffer[0];
-    u32 side = cp->client_no, newform, newmon, newshiny;
+    u32 side = cp->client_no, newform, newmon, newshiny, newsex;
     struct Party *party = BattleWorkPokePartyGet(bw, side);
     u32 count = party->count;
 
@@ -359,11 +361,13 @@ void ClientPokemonEncountAppear(void *bw, struct CLIENT_PARAM *cp)
         newmon = GetMonData(Party_GetMonByIndex(party, illusionIndex), MON_DATA_SPECIES, NULL);
         newform = GetMonData(Party_GetMonByIndex(party, illusionIndex), MON_DATA_FORM, NULL);
         newshiny = MonIsShiny(Party_GetMonByIndex(party, illusionIndex));
+        newsex = GetMonData(Party_GetMonByIndex(party, illusionIndex), MON_DATA_GENDER, NULL);
 
         if (newmon != pap->monsno || newform != pap->form_no) {
             pap->monsno = newmon;
             pap->form_no = newform;
             pap->rare = newshiny;
+            pap->sex = newsex;
 
             gIllusionStruct.illusionClient[SanitizeClientForTeamAccess(bw, side)] = side;
             if (!(gIllusionStruct.isSideInIllusion & No2Bit(SanitizeClientForTeamAccess(bw, side)))) {
@@ -387,7 +391,7 @@ void ClientPokemonEncountAppear(void *bw, struct CLIENT_PARAM *cp)
 void ClientPokemonAppear(void *bw, struct CLIENT_PARAM *cp)
 {
     struct POKEMON_APPEAR_PARAM *pap = (struct POKEMON_APPEAR_PARAM *)&cp->client_buffer[0];
-    u32 side = cp->client_no, newform, newmon, newshiny;
+    u32 side = cp->client_no, newform, newmon, newshiny, newsex;
     struct Party *party = BattleWorkPokePartyGet(bw, side);
     u32 count = party->count;
 
@@ -411,11 +415,13 @@ void ClientPokemonAppear(void *bw, struct CLIENT_PARAM *cp)
         newmon = GetMonData(Party_GetMonByIndex(party, illusionIndex), MON_DATA_SPECIES, NULL);
         newform = GetMonData(Party_GetMonByIndex(party, illusionIndex), MON_DATA_FORM, NULL);
         newshiny = MonIsShiny(Party_GetMonByIndex(party, illusionIndex));
+        newsex = GetMonData(Party_GetMonByIndex(party, illusionIndex), MON_DATA_GENDER, NULL);
 
         if (newmon != pap->monsno || newform != pap->form_no) {
             pap->monsno = newmon;
             pap->form_no = newform;
             pap->rare = newshiny;
+            pap->sex = newsex;
 
             gIllusionStruct.illusionClient[SanitizeClientForTeamAccess(bw, side)] = side;
             if (!(gIllusionStruct.isSideInIllusion & No2Bit(SanitizeClientForTeamAccess(bw, side)))) {
@@ -516,14 +522,19 @@ void BattleMessage_BufferPokemon(struct BattleSystem *battleSystem, int bufferIn
 }
 
 // parameter order is for assembly convenience
-void BattleSystem_GrabIllusionBoxMonNameForHpBar(struct BattleSystem *battleSystem, int client, int partyIndex, MessageFormat *msgFormat)
+void BattleSystem_GrabIllusionBoxMonNameForHpBar(HealthBox *healthBox, int client, int partyIndex, MessageFormat *msgFormat)
 {
+    struct BattleSystem *battleSystem = healthBox->battleSys;
     struct Party *party = BattleWorkPokePartyGet(battleSystem, client);
     struct PartyPokemon *mon = Party_GetMonByIndex(party, partyIndex);
     struct BattleStruct *ctx = battleSystem->sp;
 
     if (IS_CLIENT_IN_ILLUSION_NO_ABILITY(battleSystem, client)) {
-        mon = Party_GetMonByIndex(party, Party_GetIllusionImitatedIndex(party, ctx->sel_mons_no[client]));
+        u32 illusionIndex = Party_GetIllusionImitatedIndex(party, ctx->sel_mons_no[client]);
+        mon = Party_GetMonByIndex(party, illusionIndex);
+        // take this opportunity to also reset the gender of the mon
+        healthBox->gender = GetMonData(Party_GetMonByIndex(party, illusionIndex), MON_DATA_GENDER, NULL);
+        HealthBox_DrawLevelText(healthBox); // also redraws gender icon which is what we really want
     }
     BufferBoxMonNickname(msgFormat, 0, &mon->box);
 }
@@ -1199,9 +1210,7 @@ void LONG_CALL ClearBattleMonFlags(struct BattleStruct *sp, int client)
     sp->noRetreat &= ~No2Bit(client);
     sp->tarShot &= ~No2Bit(client);
     sp->saltCure &= ~No2Bit(client);
-    sp->octolockedBy[client] = 0;
     sp->dragonCheerBoost[client] = 0;
-    sp->syrupBombTurns[client] = 0;
     if (sp->skyDropTarget[client]) {
         // the carried Pokemon comes back down if the Sky Drop user leaves the field
         int carried = sp->skyDropTarget[client] - 1;
@@ -1218,15 +1227,6 @@ void LONG_CALL ClearBattleMonFlags(struct BattleStruct *sp, int client)
     for (i = 0; i < 8; i++) {
         sp->opportunistBoosts[client][i] = 0;
     }
-    for (i = 0; i < CLIENT_MAX; i++) {
-        // leaving the field frees anything the battler octolocked, and ends the syrup it covered others with
-        if (sp->octolockedBy[i] == client + 1) {
-            sp->octolockedBy[i] = 0;
-        }
-        if (sp->syrupBombTurns[i] && sp->syrupBombSource[i] == client) {
-            sp->syrupBombTurns[i] = 0;
-        }
-    }
     sp->moveConditionsFlags[client].throatChopTimer = 0;
     sp->moveConditionsFlags[client].usedRagePowder = 0;
     sp->moveConditionsFlags[client].dragonDartsStatus = 0;
@@ -1239,12 +1239,17 @@ void LONG_CALL ClearBattleMonFlags(struct BattleStruct *sp, int client)
     sp->switchInFlags[client].healingWishProcessed = 0;
     sp->switchInFlags[client].hazardsProcessed = 0;
     sp->switchInFlags[client].pastelVeilProcessed = 0;
+    sp->switchInFlags[client].unnerveInactive = 0;
+
+    sp->abilityProcessingFlags[client].pendingSymbiosis = 0;
 
     sp->hazardQueueTracker = 0;
     sp->ejectPackActivated = FALSE;
 
     sp->log_hail_for_ice_face &= ~(1 << client); // unset log_hail_for_ice_face for client
     sp->binding_turns[client] = 0;
+    sp->moveConditionsFlags[client].octolockFlags.isActive = 0;
+    sp->moveConditionsFlags[client].syrupBombFlags.turns = 0;
     sp->protectSuccessTurns[client] = 0;
     sp->paradoxBoostedStat[client] = 0;
     sp->boosterEnergyActivated[client] = FALSE;
@@ -1256,6 +1261,12 @@ void LONG_CALL ClearBattleMonFlags(struct BattleStruct *sp, int client)
         {
             if (sp->battlemon[i].moveeffect.battlerIdBinding == client) {
                 sp->binding_turns[i] = 0;
+            }
+            if (sp->moveConditionsFlags[i].octolockFlags.isActive && sp->moveConditionsFlags[i].octolockFlags.sourceBattler == client) {
+                sp->moveConditionsFlags[i].octolockFlags.isActive = 0;
+            }
+            if (sp->moveConditionsFlags[i].syrupBombFlags.turns && sp->moveConditionsFlags[i].syrupBombFlags.sourceBattler == client) {
+                sp->moveConditionsFlags[i].syrupBombFlags.turns = 0;
             }
         }
     }

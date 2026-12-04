@@ -41,6 +41,9 @@ a010_690:
     shadetargetmon 29, 29, 29
     playsepan 1874, 117
     addparticle 0, 1, 17
+    // send this last orb to the target like the three pulses above; left alone it never ended after the 2026-12
+    // upstream merge, so the move's animation (and the battle) waited forever
+    cmd37 6, 0, 1, 2, 0, 0, 0, "NaN", "NaN"
     waitparticle
 
     callfunction 33, 5, 0, 1, 12, 0, 6912, "NaN", "NaN", "NaN", "NaN", "NaN"

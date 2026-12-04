@@ -546,11 +546,11 @@
 #define BATTLE_SUBSCRIPT_TAR_SHOT                                (537)
 #define BATTLE_SUBSCRIPT_TELEKINESIS_END                         (538)
 #define BATTLE_SUBSCRIPT_WONDER_ROOM_END                         (539)
-#define BATTLE_SUBSCRIPT_OCTOLOCK_TURN                           (540)
-#define BATTLE_SUBSCRIPT_SYRUP_BOMB_TURN                         (541)
+#define BATTLE_SUBSCRIPT_OCTOLOCK_END_TURN                           (540)
+#define BATTLE_SUBSCRIPT_SYRUP_BOMB_END_TURN                         (541)
 #define BATTLE_SUBSCRIPT_SALT_CURE_DAMAGE                        (542)
 #define BATTLE_SUBSCRIPT_SALT_CURE                               (543)
-#define BATTLE_SUBSCRIPT_SYRUP_BOMB                              (544)
+#define BATTLE_SUBSCRIPT_SYRUP_BOMB_START                              (544)
 #define BATTLE_SUBSCRIPT_CORROSIVE_GAS                           (545)
 #define BATTLE_SUBSCRIPT_BEAK_BLAST_CHARGE                       (546)
 #define BATTLE_SUBSCRIPT_SHELL_TRAP_SET                          (547)
@@ -583,8 +583,10 @@
 #define BATTLE_SUBSCRIPT_DOESNT_AFFECT_ALLY_ABILITY              (571)
 #define BATTLE_SUBSCRIPT_CONDESCEND                              (572)
 #define BATTLE_SUBSCRIPT_DESERT_SPIRIT                           (573)
+#define BATTLE_SUBSCRIPT_TRY_CLEAR_UNNERVE                       (574) // upstream's 528
+#define BATTLE_SUBSCRIPT_OCTOLOCK_START                          (575) // upstream's 532
 
-#define MAX_BASE_SUBSCRIPT_NUM 571
+#define MAX_BASE_SUBSCRIPT_NUM 575
 
 // define your custom subscripts below like this
 // #define MOVE_SUBSCRIPT_CUSTOM_1 (MAX_BASE_SUBSCRIPT_NUM + 1)
@@ -820,8 +822,9 @@
 #define MOVE_SUBSCRIPT_PTR_CORROSIVE_GAS                       (226)
 #define MOVE_SUBSCRIPT_PTR_PLEDGE_EFFECT                       (227)
 #define MOVE_SUBSCRIPT_PTR_ORDER_UP                            (228)
+#define MOVE_SUBSCRIPT_PTR_OCTOLOCK                            (229) // upstream's 216
 
-#define MAX_BASE_SUBSCRIPT_PTR_NUM (228)
+#define MAX_BASE_SUBSCRIPT_PTR_NUM (229)
 
 // define your custom subscripts below like this
 // #define MOVE_SUBSCRIPT_PTR_CUSTOM_1 (MAX_BASE_SUBSCRIPT_PTR_NUM + 1)

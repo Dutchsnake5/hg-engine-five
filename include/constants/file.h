@@ -150,6 +150,8 @@
 #define OVERLAY_INHERITMOVES                         150
 #define OVERLAY_CREATETRADEMON                       151
 #define OVERLAY_BTL_SCR_CMD_12D_TRYNEWMOVEEFFECT     152
+#define OVERLAY_BATTLE_SELECTIONSCREENINPUT          153 // upstream's 152
+#define OVERLAY_BATTLE_ABILITY_POPUP                 154 // upstream's 153
 
 #define MAX_ACTIVE_OVERLAYS 8
 

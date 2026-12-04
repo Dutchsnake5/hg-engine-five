@@ -92,7 +92,7 @@ BEGIN_TEST
     },
     .expectations = {
         { .expectationType = EXPECTATION_TYPE_MESSAGE, .expectationValue.message = "Machamp used Shell Side Arm!" },
-        { .expectationType = EXPECTATION_TYPE_MESSAGE, .expectationValue.message = "Machamp is hurt by the opposing Chansey's Rocky Helmet!" },
+        { .expectationType = EXPECTATION_TYPE_MESSAGE, .expectationValue.message = "Machamp was hurt by the Rocky Helmet!" },
         { .expectationType = EXPECTATION_TYPE_MESSAGE, .expectationValue.message = "The opposing Chansey used Mirror Coat!" },
         { .expectationType = EXPECTATION_TYPE_MESSAGE, .expectationValue.message = "But it failed!" },
     }

@@ -778,7 +778,7 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
                     sp->battlerIdTemp = battlerId;
                     sp->hp_calc_work = BattleDamageDivide(sp->battlemon[battlerId].maxhp, 16);
                     if ((sp->battlemon[battlerId].condition & STATUS_POISON_COUNT) != STATUS_POISON_COUNT) {
-                        sp->battlemon[battlerId].condition += 1 << 8;
+                        sp->battlemon[battlerId].condition += 1 << STATUS_POISON_COUNT_SHIFT;
                     }
                     sp->hp_calc_work *= ((sp->battlemon[battlerId].condition & STATUS_POISON_COUNT) >> 8);
                     sp->hp_calc_work *= -1;
@@ -964,14 +964,12 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
             while (sp->scc_work < client_set_max) {
                 battlerId = sp->turnOrder[sp->scc_work];
 
-                if (sp->octolockedBy[battlerId] && sp->battlemon[battlerId].hp != 0) {
-                    sp->attack_client = sp->octolockedBy[battlerId] - 1;
-                    sp->state_client = battlerId;
+                if (sp->moveConditionsFlags[battlerId].octolockFlags.isActive && IsBattlerOnField(sp, battlerId) && sp->battlemon[battlerId].hp != 0) {
                     sp->battlerIdTemp = battlerId;
-                    sp->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
-                    LoadBattleSubSeqScript(sp, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_OCTOLOCK_TURN);
+                    sp->attack_client = sp->moveConditionsFlags[battlerId].octolockFlags.sourceBattler;
+                    LoadBattleSubSeqScript(sp, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_OCTOLOCK_END_TURN);
                     sp->next_server_seq_no = sp->server_seq_no;
-                    sp->server_seq_no = 22;
+                    sp->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
                     ret = 1;
                 }
 
@@ -986,18 +984,21 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
             break;
         }
         case ENDTURN_SYRUP_BOMB: {
+#ifdef DEBUG_ENDTURN_LOGIC
+            debug_printf("In ENDTURN_SYRUP_BOMB\n");
+
+#endif
+
             while (sp->scc_work < client_set_max) {
                 battlerId = sp->turnOrder[sp->scc_work];
 
-                if (sp->syrupBombTurns[battlerId] && sp->battlemon[battlerId].hp != 0) {
-                    sp->syrupBombTurns[battlerId]--;
-                    sp->attack_client = sp->syrupBombSource[battlerId];
-                    sp->state_client = battlerId;
+                if (sp->moveConditionsFlags[battlerId].syrupBombFlags.turns != 0 && IsBattlerOnField(sp, battlerId) && sp->battlemon[battlerId].hp != 0) {
+                    sp->attack_client = sp->moveConditionsFlags[battlerId].syrupBombFlags.sourceBattler;
+                    sp->moveConditionsFlags[battlerId].syrupBombFlags.turns--;
                     sp->battlerIdTemp = battlerId;
-                    sp->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
-                    LoadBattleSubSeqScript(sp, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_SYRUP_BOMB_TURN);
+                    LoadBattleSubSeqScript(sp, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_SYRUP_BOMB_END_TURN);
                     sp->next_server_seq_no = sp->server_seq_no;
-                    sp->server_seq_no = 22;
+                    sp->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
                     ret = 1;
                 }
 
@@ -2258,7 +2259,6 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
             sp->echoedVoiceUsedThisTurn = FALSE;
             sp->electrified = 0;
             sp->beakBlastCharging = 0;
-            sp->symbiosisPending = 0;
             sp->shellTrapSet = 0;
             sp->shellTrapTriggered = 0;
             for (int i = 0; i < CLIENT_MAX; i++) {

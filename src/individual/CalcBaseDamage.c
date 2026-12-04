@@ -273,8 +273,15 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
         }
         break;
     case MOVE_ASSURANCE:
-    case MOVE_REVENGE:
         if (DefendingMon.assuranceDamage) {
+            movepower *= 2;
+        }
+        break;
+    case MOVE_REVENGE:
+    case MOVE_AVALANCHE:
+        // the user was damaged by the target this turn
+        if ((sp->oneTurnFlag[attacker].physical_damage[defender] && (sp->oneTurnFlag[attacker].physical_damager_bit & No2Bit(defender)))
+            || (sp->oneTurnFlag[attacker].special_damage[defender] && (sp->oneTurnFlag[attacker].special_damager_bit & No2Bit(defender)))) {
             movepower *= 2;
         }
         break;
@@ -405,6 +412,11 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
         if (sp->terrainOverlay.numberOfTurnsLeft > 0
             && sp->terrainOverlay.type
             && IsClientGrounded(sp, attacker)) {
+            movepower *= 2;
+        }
+        break;
+    case MOVE_FICKLE_BEAM:
+        if (sp->moveConditionsFlags[attacker].fickleBeamBoosted) {
             movepower *= 2;
         }
         break;
@@ -786,7 +798,7 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
 
             // handle Tough Claws
             if ((AttackingMon.ability == ABILITY_TOUGH_CLAWS)
-                && (IsContactBeingMade(AttackingMon.ability, AttackingMon.item_held_effect, DefendingMon.item_held_effect, moveno, moveFlag))) {
+                && (IsMoveMakingContact(AttackingMon.ability, AttackingMon.item_held_effect, moveno, moveFlag))) {
                 basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_3);
                 continue;
             }
@@ -811,7 +823,8 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
             if ((AttackingMon.ability == ABILITY_TOXIC_BOOST)
                 && (AttackingMon.condition & (STATUS_BAD_POISON | STATUS_POISON))
                 && (movesplit == SPLIT_PHYSICAL)) {
-                basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_5);
+                // Champions: x2.0 (was x1.5)
+                basePowerModifier = QMul_RoundUp(basePowerModifier, CHAMPIONS_ABILITY_CHANGES ? UQ412__2_0 : UQ412__1_5);
                 continue;
             }
 
@@ -1042,6 +1055,7 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
     if (MoldBreakerAbilityCheckInternal(attacker, defender, AttackingMon.ability, DefendingMon.ability, moveno, movesplit, ABILITY_UNAWARE) == TRUE) {
         AttackingMon.atkstate = 0;
         AttackingMon.spatkstate = 0;
+        AttackingMon.defstate = 0; // Body Press
     }
 
 #ifdef DEBUG_DAMAGE_CALC

@@ -671,6 +671,7 @@ typedef enum BattleBg {
 #define STATUS_CAN_SYNCHRONIZE      0x58
 #define STATUS_FACADE_BOOST         0xD8
 #endif
+#define STATUS_FREEZE_COUNT         (STATUS_UNUSED_12 | STATUS_UNUSED_13 | STATUS_UNUSED_14)
 
 #define CONDITION_NONE      0
 #define CONDITION_SLEEP     1
@@ -682,6 +683,7 @@ typedef enum BattleBg {
 #define STATUS_ANY_PERSISTENT (STATUS_SLEEP | STATUS_POISON_ALL | STATUS_BURN | STATUS_FREEZE | STATUS_PARALYSIS)
 
 #define STATUS_POISON_COUNT_SHIFT 8
+#define STATUS_FREEZE_COUNT_SHIFT 12
 
 #define TYPE_NORMAL   0
 #define TYPE_FIGHTING 1
@@ -868,6 +870,8 @@ typedef enum BattleBg {
 #define SIDE_EFFECT_TYPE_PRINT_WORK_ABILITY 0x8
 #define SIDE_EFFECT_TYPE_STICKY_WEB         0x9
 #define SIDE_EFFECT_TYPE_CONTACT_PROTECTED  0xA
+#define SIDE_EFFECT_TYPE_OCTOLOCK           0xB
+#define SIDE_EFFECT_TYPE_SYRUP_BOMB         0xC
 
 #ifndef __ASSEMBLER__
 typedef enum Terrain {
@@ -1153,7 +1157,7 @@ enum ForceExecutionOrder {
 #define NEW_MOVE_EFFECT_FAIRY_LOCK          14
 #define NEW_MOVE_EFFECT_NO_RETREAT          15
 #define NEW_MOVE_EFFECT_TAR_SHOT            16
-#define NEW_MOVE_EFFECT_OCTOLOCK            17
+// 17 free (Octolock: upstream's TryOctolock/MOVE_SUBSCRIPT_PTR_OCTOLOCK since the 2026-12 merge)
 #define NEW_MOVE_EFFECT_COURT_CHANGE        18
 #define NEW_MOVE_EFFECT_DRAGON_CHEER        19
 #define NEW_MOVE_EFFECT_ITERATOR_RESET      20
@@ -1165,7 +1169,7 @@ enum ForceExecutionOrder {
 #define NEW_MOVE_EFFECT_CURE_STATUS         26
 #define NEW_MOVE_EFFECT_NEXT_DOODLE         27
 #define NEW_MOVE_EFFECT_SALT_CURE           28
-#define NEW_MOVE_EFFECT_SYRUP_BOMB          29
+// 29 free (Syrup Bomb: upstream's TrySetSyrupBomb since the 2026-12 merge)
 #define NEW_MOVE_EFFECT_CORROSIVE_GAS       30
 #define NEW_MOVE_EFFECT_GRAVITY_TELEKINESIS 31
 #define NEW_MOVE_EFFECT_TEATIME_CHECK       32
@@ -1182,8 +1186,17 @@ enum ForceExecutionOrder {
 #define NEW_MOVE_EFFECT_COMMANDER           43
 #define NEW_MOVE_EFFECT_COMMANDER_RELEASE   44
 #define NEW_MOVE_EFFECT_NEXT_OPPORTUNIST    45
-#define NEW_MOVE_EFFECT_SYMBIOSIS           46
+// 46 free (Symbiosis: upstream's TryActivateSymbiosis since the 2026-12 merge)
 #define NEW_MOVE_EFFECT_ORDER_UP            47
 #define NEW_MOVE_EFFECT_ALLY_SWITCH         48
+
+// berries timing
+#define HELD_ITEM_USE_ANY                  0 // all
+#define HELD_ITEM_USE_CHANGE_HP            (1 << 0) // HP restoring berries
+#define HELD_ITEM_USE_CHANGE_PP            (1 << 1) // Leppa Berry
+#define HELD_ITEM_USE_REMOVE_CONDITION     (1 << 2) // status curing berries, Mental Herb
+#define HELD_ITEM_USE_RESTORE_STAT_CHANGES (1 << 3) // White Herb
+#define HELD_ITEM_USE_COPY_STAT_CHANGES    (1 << 4) // Mirror Herb
+#define HELD_ITEM_USE_PINCH_BERRY          (1 << 5) // pinch
 
 #endif // GUARD_BATTLE_CONSTANTS

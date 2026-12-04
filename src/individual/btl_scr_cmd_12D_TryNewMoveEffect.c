@@ -35,10 +35,8 @@
 #define BATTLE_MSG_ELECTRIFY          1830
 #define BATTLE_MSG_NO_RETREAT         1833
 #define BATTLE_MSG_TAR_SHOT           1836
-#define BATTLE_MSG_OCTOLOCK           1839
 #define BATTLE_MSG_COURT_CHANGE       1842
 #define BATTLE_MSG_SALT_CURE          1845
-#define BATTLE_MSG_SYRUP_BOMB         1851
 #define BATTLE_MSG_CORROSIVE_GAS      1854
 #define BATTLE_MSG_WONDER_ROOM        1857
 #define BATTLE_MSG_WONDER_ROOM_END    1858
@@ -53,7 +51,6 @@
 #define BATTLE_MSG_COPIED_STAT_CHANGES 452
 #define BATTLE_MSG_COMMANDER          1899
 #define BATTLE_MSG_RECEIVER           1902
-#define BATTLE_MSG_SYMBIOSIS          1905
 #define BATTLE_MSG_ALLY_SWITCH        1914
 
 #define EXTRA_ACTION_TYPE_INSTRUCT 1
@@ -175,13 +172,6 @@ BOOL __attribute__((section(".init"))) btl_scr_cmd_12D_TryNewMoveEffectInternal(
             success = TRUE;
         }
         break;
-    case NEW_MOVE_EFFECT_OCTOLOCK:
-        if (sp->octolockedBy[sp->defence_client] == 0) {
-            sp->octolockedBy[sp->defence_client] = sp->attack_client + 1;
-            SetNicknameMessage(sp, BATTLE_MSG_OCTOLOCK, sp->defence_client);
-            success = TRUE;
-        }
-        break;
     case NEW_MOVE_EFFECT_COURT_CHANGE:
         success = HandleCourtChange(sp);
         break;
@@ -225,14 +215,6 @@ BOOL __attribute__((section(".init"))) btl_scr_cmd_12D_TryNewMoveEffectInternal(
         if (!(sp->saltCure & No2Bit(sp->state_client)) && sp->battlemon[sp->state_client].hp) {
             sp->saltCure |= No2Bit(sp->state_client);
             SetNicknameMessage(sp, BATTLE_MSG_SALT_CURE, sp->state_client);
-            success = TRUE;
-        }
-        break;
-    case NEW_MOVE_EFFECT_SYRUP_BOMB:
-        if (sp->syrupBombTurns[sp->state_client] == 0 && sp->battlemon[sp->state_client].hp) {
-            sp->syrupBombTurns[sp->state_client] = 3;
-            sp->syrupBombSource[sp->state_client] = sp->attack_client;
-            SetNicknameMessage(sp, BATTLE_MSG_SYRUP_BOMB, sp->state_client);
             success = TRUE;
         }
         break;
@@ -366,21 +348,6 @@ BOOL __attribute__((section(".init"))) btl_scr_cmd_12D_TryNewMoveEffectInternal(
     case NEW_MOVE_EFFECT_NEXT_OPPORTUNIST:
         success = HandleNextOpportunist(sp);
         break;
-    case NEW_MOVE_EFFECT_SYMBIOSIS: {
-        // the Symbiosis ally hands over its own item
-        int recipient = sp->battlerIdTemp;
-        int giver = BATTLER_ALLY(recipient);
-        sp->battlemon[recipient].item = sp->battlemon[giver].item;
-        sp->battlemon[giver].item = ITEM_NONE;
-        CopyBattleMonToPartyMon(bw, sp, recipient);
-        CopyBattleMonToPartyMon(bw, sp, giver);
-        sp->mp.id = BATTLE_MSG_SYMBIOSIS;
-        sp->mp.tag = TAG_NICKNAME_ITEM;
-        sp->mp.param[0] = CreateNicknameTag(sp, recipient);
-        sp->mp.param[1] = sp->battlemon[recipient].item;
-        success = TRUE;
-        break;
-    }
     case NEW_MOVE_EFFECT_ORDER_UP: {
         // the commanding Tatsugiri's form decides which stat goes up: Curly Attack, Droopy Defense, Stretchy Speed
         int dondozo = sp->attack_client;
@@ -1011,10 +978,7 @@ static BOOL HandleAllySwitch(void *bw, struct BattleStruct *sp)
     SWAP(sp->paradoxBoostedStat[a], sp->paradoxBoostedStat[b]);
     SWAP(sp->boosterEnergyActivated[a], sp->boosterEnergyActivated[b]);
     SWAP(sp->telekinesisTurns[a], sp->telekinesisTurns[b]);
-    SWAP(sp->octolockedBy[a], sp->octolockedBy[b]);
     SWAP(sp->dragonCheerBoost[a], sp->dragonCheerBoost[b]);
-    SWAP(sp->syrupBombTurns[a], sp->syrupBombTurns[b]);
-    SWAP(sp->syrupBombSource[a], sp->syrupBombSource[b]);
     SWAP(sp->lastMoveTarget[a], sp->lastMoveTarget[b]);
     SWAP(sp->pledgeWaitingMove[a], sp->pledgeWaitingMove[b]);
     for (int i = 0; i < 8; i++) {

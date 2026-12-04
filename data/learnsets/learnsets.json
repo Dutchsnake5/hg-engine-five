@@ -26216,7 +26216,8 @@
       "MOVE_WATER_PULSE",
       "MOVE_WEATHER_BALL",
       "MOVE_WHIRLPOOL",
-      "MOVE_WORK_UP"
+      "MOVE_WORK_UP",
+      "MOVE_PLAY_ROUGH"
     ],
     "EggMoves": [
       "MOVE_DOUBLE_KICK",
@@ -26469,7 +26470,8 @@
       "MOVE_WEATHER_BALL",
       "MOVE_WILD_CHARGE",
       "MOVE_WORK_UP",
-      "MOVE_ZAP_CANNON"
+      "MOVE_ZAP_CANNON",
+      "MOVE_PLAY_ROUGH"
     ],
     "EggMoves": [
       "MOVE_DOUBLE_KICK",
@@ -26704,7 +26706,8 @@
       "MOVE_WEATHER_BALL",
       "MOVE_WILL_O_WISP",
       "MOVE_WORK_UP",
-      "MOVE_ZAP_CANNON"
+      "MOVE_ZAP_CANNON",
+      "MOVE_PLAY_ROUGH"
     ],
     "EggMoves": [
       "MOVE_DOUBLE_KICK",
@@ -38786,7 +38789,8 @@
       "MOVE_WEATHER_BALL",
       "MOVE_WORK_UP",
       "MOVE_ZAP_CANNON",
-      "MOVE_ZEN_HEADBUTT"
+      "MOVE_ZEN_HEADBUTT",
+      "MOVE_PLAY_ROUGH"
     ],
     "EggMoves": [
       "MOVE_DOUBLE_KICK",
@@ -38880,6 +38884,10 @@
       {
         "Level": 1,
         "Move": "MOVE_BATON_PASS"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_WONDER_ROOM"
       },
       {
         "Level": 5,
@@ -39035,7 +39043,8 @@
       "MOVE_WEATHER_BALL",
       "MOVE_WONDER_ROOM",
       "MOVE_WORK_UP",
-      "MOVE_ZAP_CANNON"
+      "MOVE_ZAP_CANNON",
+      "MOVE_PLAY_ROUGH"
     ],
     "EggMoves": [
       "MOVE_DOUBLE_KICK",
@@ -90122,7 +90131,8 @@
       "MOVE_X_SCISSOR",
       "MOVE_HEADBUTT",
       "MOVE_MEGA_KICK",
-      "MOVE_WOOD_HAMMER"
+      "MOVE_WOOD_HAMMER",
+      "MOVE_PLAY_ROUGH"
     ],
     "EggMoves": [
       "MOVE_DOUBLE_KICK",
@@ -90345,7 +90355,8 @@
       "MOVE_HEADBUTT",
       "MOVE_JACK_FROST",
       "MOVE_HOARFROST",
-      "MOVE_AQUA_TAIL"
+      "MOVE_AQUA_TAIL",
+      "MOVE_PLAY_ROUGH"
     ],
     "EggMoves": [
       "MOVE_DOUBLE_KICK",
@@ -97338,7 +97349,8 @@
       "MOVE_THRASH",
       "MOVE_SUPERPOWER",
       "MOVE_YAWN",
-      "MOVE_SUCKER_PUNCH"
+      "MOVE_SUCKER_PUNCH",
+      "MOVE_SLACK_OFF"
     ],
     "TutorMoves": [
       "MOVE_COVET",
@@ -97530,7 +97542,8 @@
       "MOVE_THRASH",
       "MOVE_SUPERPOWER",
       "MOVE_YAWN",
-      "MOVE_SUCKER_PUNCH"
+      "MOVE_SUCKER_PUNCH",
+      "MOVE_SLACK_OFF"
     ],
     "TutorMoves": [
       "MOVE_COVET",
@@ -97743,7 +97756,8 @@
       "MOVE_THRASH",
       "MOVE_SUPERPOWER",
       "MOVE_YAWN",
-      "MOVE_SUCKER_PUNCH"
+      "MOVE_SUCKER_PUNCH",
+      "MOVE_SLACK_OFF"
     ],
     "TutorMoves": [
       "MOVE_BLAST_BURN",
@@ -174536,7 +174550,8 @@
       "MOVE_THUNDER_PUNCH",
       "MOVE_UPROAR",
       "MOVE_U_TURN",
-      "MOVE_VACUUM_WAVE"
+      "MOVE_VACUUM_WAVE",
+      "MOVE_PSYCH_UP"
     ],
     "EggMoves": [
       "MOVE_COUNTER",

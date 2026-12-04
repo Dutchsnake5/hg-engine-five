@@ -112,7 +112,7 @@ BEGIN_TEST
     },
     .expectations = {
         { .expectationType = EXPECTATION_TYPE_MESSAGE, .expectationValue.message = "Snorlax restored its health using its Sitrus Berry!" },
-        { .expectationType = EXPECTATION_TYPE_MESSAGE, .expectationValue.message = "Snorlax received the Leftovers from its ally!" },
+        { .expectationType = EXPECTATION_TYPE_MESSAGE, .expectationValue.message = "Florges shared its Leftovers with Snorlax!" },
     },
 }
 END_TEST
