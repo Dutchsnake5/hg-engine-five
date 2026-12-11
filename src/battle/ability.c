@@ -1052,19 +1052,17 @@ u32 LONG_CALL ServerWazaKoyuuCheck(void *bw, struct BattleStruct *sp)
 // u32 ServerDoPostMoveEffects_restoreOverlay = 0;
 void ServerDoPostMoveEffects(struct BattleSystem *bsys, struct BattleStruct *ctx)
 {
-    u32 ovyId = OVERLAY_SERVERDOPOSTMOVEEFFECTS, offset = 0x021E5900 | 1, ServerDoPostMoveEffects_restoreOverlay = 0;
+    u32 ovyId = OVERLAY_SERVERDOPOSTMOVEEFFECTS, offset = 0x0220E000 | 1, ServerDoPostMoveEffects_restoreOverlay = 0; // offset: src/individual/linker/ServerDoPostMoveEffects.ld
 
     void (*internalFunc)(struct BattleSystem *bsys, struct BattleStruct *ctx);
 
     // if ctx->sba_seq_no == SBA_RESET_DEFIANT before func is called, it is the first call
     // if (ctx->wb_seq_no == BEFORE_MOVE_START_FLAG_UNLOAD)
     {
+        // (the Pokédex overlay, 18, stays: this overlay no longer shares its memory, see its linker file)
         if (IsOverlayLoaded(OVERLAY_WIFI)) { // we are taking overlay 0's place
             ServerDoPostMoveEffects_restoreOverlay = TRUE;
             UnloadOverlayByID(OVERLAY_WIFI);
-        } else if (IsOverlayLoaded(OVERLAY_POKEDEX)) {
-            ServerDoPostMoveEffects_restoreOverlay = OVERLAY_POKEDEX;
-            UnloadOverlayByID(OVERLAY_POKEDEX);
         }
 
 #ifdef DEBUG_BEFORE_MOVE_LOGIC

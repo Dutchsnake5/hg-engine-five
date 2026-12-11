@@ -400,6 +400,7 @@ FreeOverlayAllocation = 0x02006F58 | 1;
 GetOverlayLoadDestination = 0x02006FAC | 1;
 CanOverlayBeLoaded = 0x020070AC | 1;
 GetLoadedOverlaysInRegion = 0x02007124 | 1;
+GetOverlayRamBounds = 0x02007148 | 1;
 FS_SetDefaultDMA = 0x020D86D8;
 LoadOverlayNormal = 0x02007180 | 1;
 LoadOverlayNoInit = 0x02007188 | 1;

@@ -498,6 +498,15 @@ static int EffDisplay_Evaluate(struct BattleSystem *bsys, int attacker, int defe
     return EffDisplay_Damaging(bsys, sp, attacker, &d, move);
 }
 
+// for the trainer AI (TRAINER_AI_NEW_MECHANICS, src/individual/TrainerAI_Main.c): the move fails against this target
+// because of its typing or ability, as the effectiveness display would show "Immune"
+BOOL LONG_CALL EffDisplay_MoveIsImmune(struct BattleSystem *bsys, int attacker, int defender, u32 move)
+{
+    int eff = EffDisplay_Evaluate(bsys, attacker, defender, move);
+
+    return eff == EFF_IMMUNE || eff == EFF_IMMUNE_STATUS;
+}
+
 // ---- drawing --------------------------------------------------------------------------------------------------------
 
 static const u16 sEffFullMsg[] = {

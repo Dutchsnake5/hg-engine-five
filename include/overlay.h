@@ -18,6 +18,7 @@ u32 LONG_CALL GetOverlayLoadDestination(u32 overlayID);
 PMiLoadedOverlay *LONG_CALL GetLoadedOverlaysInRegion(u32 loadDest);
 void LONG_CALL FreeOverlayAllocation(PMiLoadedOverlay *loadedOverlay);
 u32 LONG_CALL CanOverlayBeLoaded(u32 overlayID);
+BOOL LONG_CALL GetOverlayRamBounds(u32 overlayID, void **start, void **end);
 u32 LONG_CALL FS_SetDefaultDMA(u32 mode);
 u32 LONG_CALL LoadOverlayNormal(u32 mode, u32 overlayID);
 u32 LONG_CALL LoadOverlayNoInit(u32 mode, u32 overlayID);

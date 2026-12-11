@@ -1,8 +1,10 @@
 /* Overlay 147 */
 OUTPUT_ARCH(arm)
 MEMORY {
-        rom     : ORIGIN = 0x021E5900, LENGTH = 0x18000
-        ewram   : ORIGIN = 0x021E5900, LENGTH = 0x18000
+        /* after BattleController_BeforeMove (142, 0x02202000 + 0xC000), ends before overlay 6 (0x0221BA00); see that
+           overlay's linker file */
+        rom     : ORIGIN = 0x0220E000, LENGTH = 0x6000
+        ewram   : ORIGIN = 0x0220E000, LENGTH = 0x6000
 }
 
 SECTIONS {

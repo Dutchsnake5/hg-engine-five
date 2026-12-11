@@ -21,6 +21,9 @@ int CalcBaseDamage(void *bw, struct BattleStruct *sp, int moveno, u32 side_cond,
 void CalcDamageOverall(void *bw, struct BattleStruct *sp);
 int AdjustDamageForRoll(void *bw, struct BattleStruct *sp, int damage);
 
+// TRUE while TrainerAI_Main_Hook (src/battle/ai.c) keeps the CalcBaseDamage overlay loaded for a whole AI decision
+u8 gCalcBaseDamageHeld = FALSE;
+
 int CalcBaseDamage(void *bw, struct BattleStruct *sp, int moveno, u32 side_cond UNUSED, u32 field_cond, u16 pow UNUSED, u8 type UNUSED, u8 attacker, u8 defender, u8 critical)
 {
     struct DamageCalcStruct damageCalc = { 0 };
@@ -182,8 +185,11 @@ int CalcBaseDamage(void *bw, struct BattleStruct *sp, int moveno, u32 side_cond 
 
     ovyId = OVERLAY_CALCBASEDAMAGE;
     offset = 0x023C0400 | 1;
-    HandleLoadOverlay(ovyId, 2);
     internalFunc = (int (*)(struct BattleSystem *bw, struct BattleStruct *sp, struct DamageCalcStruct *damageCalc))(offset);
+    if (gCalcBaseDamageHeld) { // already loaded for a whole trainer AI decision (TrainerAI_Main_Hook, src/battle/ai.c)
+        return internalFunc(bw, sp, &damageCalc);
+    }
+    HandleLoadOverlay(ovyId, 2);
     ret = internalFunc(bw, sp, &damageCalc);
     UnloadOverlayByID(ovyId);
 

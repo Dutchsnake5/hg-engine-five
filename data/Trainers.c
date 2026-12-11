@@ -885,7 +885,7 @@ const TrainerData sTrainerData[] = {
                 .level = 18,
                 .species = SPECIES_PIDGEOTTO,
                 .item = ITEM_NONE,
-                .moves = { MOVE_TWISTER, MOVE_AIR_CUTTER, MOVE_STEEL_WING, MOVE_WHIRLWIND },
+                .moves = { MOVE_TWISTER, MOVE_GUST, MOVE_STEEL_WING, MOVE_WHIRLWIND },
                 .ballSeal = 0,
             },
         },

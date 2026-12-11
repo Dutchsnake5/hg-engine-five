@@ -124,3 +124,79 @@ BOOL SeeIfBindShouldRestrainSwitch(struct BattleSystem *bw UNUSED, struct Battle
     // debug_printf("Battler %d can%s switch out.\n", battler, (sp->binding_turns[battler] != 0) ? "'t" : "");
     return sp->binding_turns[battler] != 0 || sp->moveConditionsFlags[battler].octolockFlags.isActive;
 }
+
+#ifdef TRAINER_AI_NEW_MECHANICS
+
+#include "overlay.h"
+
+// overlay 155 (src/individual/TrainerAI_Main.c) loads here: right after ServerBeforeAct (overlay 146), in a part of RAM
+// only the Wi-Fi, field, bag, Pokéathlon and Pokéwalker overlays use, none of which is loaded in a normal battle
+#define TRAINER_AI_OVERLAY_ADDRESS 0x021FE000
+// overlay 155's first function, AIExt_Entry
+#define TRAINER_AI_OVERLAY_ENTRY ((u32(*)(int which, struct BattleSystem *bsys, void *arg))(TRAINER_AI_OVERLAY_ADDRESS | 1))
+
+// the overlays that share overlay 155's place: unloaded for the call and put back afterwards, should one be loaded
+static const u8 sTrainerAIOverlayConflicts[] = { OVERLAY_WIFI, OVERLAY_FIELD, 15, 16, 17, OVERLAY_POKEATHLON, OVERLAY_POKEWALKER };
+
+extern u8 gCalcBaseDamageHeld; // src/battle/battle_calc_damage.c
+
+
+/**
+ *  @brief replaces overlay 10's TrainerAI_Main (hooked at 0x0221BEF4): runs the AI's turn from overlay 155, loaded
+ *         just for this call
+ *
+ *  The damage calculation overlay (CalcBaseDamage, 8.6 KB) stays loaded for the whole call too: the AI estimates the
+ *  damage of every move many times per decision (about 60 with three AI flags and four moves), and loading it from the
+ *  card for each estimate made one decision take ~22 frames.
+ *
+ *  hg-engine's overlay table has room for 16 overlays (src/overlay.c), so overlay 155 and CalcBaseDamage fit next to
+ *  the 7 a battle already has loaded. Should the load still fail, the trainer uses its first move rather than run code
+ *  that isn't there.
+ *
+ *  @param bsys battle work structure
+ *  @param battler the AI battler picking its move
+ *  @return the move slot (or 4 = escape, 5 = Safari action), as TrainerAI_Main
+ */
+u8 LONG_CALL TrainerAI_Main_Hook(struct BattleSystem *bsys, int battler)
+{
+    u32 restore = 0;
+    u8 ret = 0;
+
+    for (u32 i = 0; i < NELEMS(sTrainerAIOverlayConflicts); i++) {
+        if (IsOverlayLoaded(sTrainerAIOverlayConflicts[i])) {
+            restore |= 1 << i;
+            UnloadOverlayByID(sTrainerAIOverlayConflicts[i]);
+        }
+    }
+    HandleLoadOverlay(OVERLAY_TRAINER_AI, 2);
+    if (HandleLoadOverlay(OVERLAY_CALCBASEDAMAGE, 2)) { // if it can't be loaded now, each estimate loads it as before
+        gCalcBaseDamageHeld = TRUE;
+    }
+
+    if (IsOverlayLoaded(OVERLAY_TRAINER_AI)) {
+        ret = (u8)TRAINER_AI_OVERLAY_ENTRY(0, bsys, (void *)battler);
+    }
+
+    if (gCalcBaseDamageHeld) {
+        gCalcBaseDamageHeld = FALSE;
+        UnloadOverlayByID(OVERLAY_CALCBASEDAMAGE);
+    }
+    UnloadOverlayByID(OVERLAY_TRAINER_AI);
+    for (u32 i = 0; i < NELEMS(sTrainerAIOverlayConflicts); i++) {
+        if (restore & (1 << i)) {
+            HandleLoadOverlay(sTrainerAIOverlayConflicts[i], 2);
+        }
+    }
+    return ret;
+}
+
+/**
+ *  @brief replaces overlay 10's TrainerAI_EvaluateMoves (hooked at 0x0221C278); only ever called from inside
+ *         TrainerAI_Main_Hook's call, so overlay 155 is loaded
+ */
+void LONG_CALL TrainerAI_EvaluateMoves_Hook(struct BattleSystem *bsys, struct BattleStruct *sp)
+{
+    TRAINER_AI_OVERLAY_ENTRY(1, bsys, sp);
+}
+
+#endif // TRAINER_AI_NEW_MECHANICS

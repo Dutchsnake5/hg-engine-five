@@ -88,12 +88,11 @@ void ServerBeforeAct(struct BattleSystem *bsys, struct BattleStruct *ctx)
     // if ctx->sba_seq_no == SBA_RESET_DEFIANT before func is called, it is the first call
     // if (ctx->sba_seq_no == SBA_RESET_DEFIANT)
     {
+        // (the Pokédex overlay, 18, stays: this doesn't use its memory, and src/overlay.c's table has slots to spare)
+        ServerBeforeAct_restoreOverlay = FALSE; // set again for every call (it used to keep a Wi-Fi battle's value)
         if (IsOverlayLoaded(OVERLAY_WIFI)) { // we are taking overlay 0's place
             ServerBeforeAct_restoreOverlay = TRUE;
             UnloadOverlayByID(OVERLAY_WIFI);
-        } else if (IsOverlayLoaded(OVERLAY_POKEDEX)) {
-            ServerBeforeAct_restoreOverlay = OVERLAY_POKEDEX;
-            UnloadOverlayByID(18);
         }
 
         // #ifdef DEBUG_BEFORE_MOVE_LOGIC
@@ -107,8 +106,8 @@ void ServerBeforeAct(struct BattleSystem *bsys, struct BattleStruct *ctx)
 
     // if (ctx->sba_seq_no == SBA_RESET_DEFIANT)
     {
+        UnloadOverlayByID(ovyId); // stays in memory until something needs the place (src/overlay.c, sOverlayKept)
         if (ServerBeforeAct_restoreOverlay) {
-            UnloadOverlayByID(ovyId);
             // #ifdef DEBUG_BEFORE_MOVE_LOGIC
             //             debug_printf("Restoring overlay %d...\n", (ServerBeforeAct_restoreOverlay == 1 ? 0 : ServerBeforeAct_restoreOverlay));
             // #endif
@@ -145,12 +144,10 @@ void ServerWazaBefore(void *bw, struct BattleStruct *sp)
 
     // if wb_seq_no == BEFORE_MOVE_START_FLAG_UNLOAD before func is called, it is the first call
     if (sp->wb_seq_no == BEFORE_MOVE_START_FLAG_UNLOAD) {
+        // (the Pokédex overlay, 18, stays: this overlay no longer shares its memory, see its linker file)
         if (IsOverlayLoaded(OVERLAY_WIFI)) { // we are taking overlay 0's place
             ServerWazaBefore_restoreOverlay = TRUE;
             UnloadOverlayByID(OVERLAY_WIFI);
-        } else if (IsOverlayLoaded(OVERLAY_POKEDEX)) {
-            ServerWazaBefore_restoreOverlay = OVERLAY_POKEDEX;
-            UnloadOverlayByID(OVERLAY_POKEDEX);
         }
 
         // #ifdef DEBUG_BEFORE_MOVE_LOGIC
@@ -162,7 +159,7 @@ void ServerWazaBefore(void *bw, struct BattleStruct *sp)
         HandleLoadOverlay(ovyId, 2);
     }
 
-    offset = 0x021E5900 | 1;
+    offset = 0x02202000 | 1; // src/individual/linker/BattleController_BeforeMove.ld
     internalFunc = (void (*)(void *bw, struct BattleStruct *sp))(offset);
     internalFunc(bw, sp);
 

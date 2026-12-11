@@ -607,6 +607,14 @@ arm9 ScrCmd_WildBattle 02043E5C 1
 0012 ov12_0225BB7C_SkipInvalid 0225BB7C 2
 0012 ov12_0225BFC2_SkipInvalid 0225BFC2 2
 
+#ifdef TRAINER_AI_NEW_MECHANICS
+#ifndef DEBUG_BATTLE_SCENARIOS
+# TrainerAI_Main and TrainerAI_EvaluateMoves (pret names) run from overlay 155, see src/individual/TrainerAI_Main.c
+0010 TrainerAI_Main_Hook 0221BEF4 2
+0010 TrainerAI_EvaluateMoves_Hook 0221C278 2
+#endif
+#endif
+
 #ifdef DEBUG_BATTLE_SCENARIOS
 0010 TestBattle_AISelectMove 0221BEF4 2
 0010 TestBattle_AIPickCommand 022205BC 2

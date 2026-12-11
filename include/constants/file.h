@@ -152,7 +152,10 @@
 #define OVERLAY_BTL_SCR_CMD_12D_TRYNEWMOVEEFFECT     152
 #define OVERLAY_BATTLE_SELECTIONSCREENINPUT          153 // upstream's 152
 #define OVERLAY_BATTLE_ABILITY_POPUP                 154 // upstream's 153
+#define OVERLAY_TRAINER_AI                           155 // this hack's (TRAINER_AI_NEW_MECHANICS)
 
-#define MAX_ACTIVE_OVERLAYS 8
+// overlays loaded at once per region: the game's table holds 8, hg-engine's own table (src/overlay.c) 16
+#define VANILLA_MAX_ACTIVE_OVERLAYS 8
+#define MAX_ACTIVE_OVERLAYS 16
 
 #endif

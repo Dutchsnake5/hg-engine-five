@@ -1,8 +1,11 @@
 /* Overlay 142 */
 OUTPUT_ARCH(arm)
 MEMORY {
-        rom     : ORIGIN = 0x021E5900, LENGTH = 0x18000
-        ewram   : ORIGIN = 0x021E5900, LENGTH = 0x18000
+        /* after the trainer AI overlay (155, 0x021FE000 + 0x4000), in RAM only overlays 0, 1, 15-17, 96 and 112 use
+           (none is loaded in a battle but overlay 0 in Wi-Fi battles; ServerWazaBefore swaps that one out); it used to
+           share the Pokédex overlay's place (0x021E5900), which had to be reloaded after every use */
+        rom     : ORIGIN = 0x02202000, LENGTH = 0xC000
+        ewram   : ORIGIN = 0x02202000, LENGTH = 0xC000
 }
 
 SECTIONS {

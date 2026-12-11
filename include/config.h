@@ -278,6 +278,15 @@
 // disguised as. Logic and drawing: src/battle/move_effectiveness_display.c; text: data/text/197.txt messages 1922-1937.
 #define MOVE_EFFECTIVENESS_DISPLAY
 
+// TRAINER_AI_NEW_MECHANICS teaches the trainer AI (the game's own Gen 4 AI script) the mechanics added after Gen 4:
+// newer move effects are shown to the script as the Gen 4 effect it already has a routine for (Quiver Dance as Calm
+// Mind, Shell Smash as Dragon Dance, Snowscape as Hail...); it sees snow (as hail), the primal weathers, Tailwind and
+// frostbite; and its Basic and Expert flags get extra rules: immunities from newer abilities and types (the
+// effectiveness display's logic, so MOVE_EFFECTIVENESS_DISPLAY too), terrains, primal weather, field effects that are
+// already up, and newer moves that fail right now. Runs from overlay 155 (src/individual/TrainerAI_Main.c), loaded
+// only while an AI battler picks its move. Tools\difficulty\runner\trainer_ai.js mirrors it.
+#define TRAINER_AI_NEW_MECHANICS
+
 // MART_EXPANSION allows for adding and modifying items to the mart inventories
 #define MART_EXPANSION
 

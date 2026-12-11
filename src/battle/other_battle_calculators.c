@@ -4340,16 +4340,12 @@ void BattleSystem_BufferMessage(struct BattleSystem *bsys, BattleMessage *msg)
 
     void (*internalFunc)(struct BattleSystem *bsys, BattleMessage *msg);
 
-    UnloadOverlayByID(6); // unload overlay 6 so this can be loaded
-
     ovyId = OVERLAY_BATTLESYSTEM_BUFFERMESSAGE;
     offset = 0x023C0400 | 1;
     HandleLoadOverlay(ovyId, 2);
     internalFunc = (void (*)(struct BattleSystem *bsys, BattleMessage *msg))(offset);
     internalFunc(bsys, msg);
     UnloadOverlayByID(ovyId);
-
-    HandleLoadOverlay(6, 2); // reload 6 so things are okay
 }
 
 BOOL LONG_CALL CheckLegalMimicMove(u16 moveNo)
