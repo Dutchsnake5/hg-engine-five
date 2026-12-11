@@ -945,6 +945,9 @@ Save_MapObjects_Get = 0x0203B9D0 | 1;
 /* party menu customize: text buffers, move relearner and start menu */
 BufferAbilityName = 0x0200C060 | 1;
 BufferNatureName = 0x0200C098 | 1;
+BufferIntegerAsString = 0x0200BFCC | 1;
+BufferTypeName = 0x0200C19C | 1;
+BufferStatName = 0x0200C1D4 | 1;
 MoveRelearner_New = 0x0209174C | 1;
 MoveRelearner_LaunchApp = 0x0203F9C4 | 1;
 FieldSystem_LaunchApplication = 0x0203DFB4 | 1;

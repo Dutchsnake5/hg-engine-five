@@ -6,7 +6,12 @@
 #include "party_menu.h"
 #include "pokemon.h"
 #include "save.h"
+#include "sound.h"
+#include "system.h"
 #include "task.h"
+#include "window.h"
+#include "constants/buttons.h"
+#include "constants/sndseq.h"
 #include "constants/ability.h"
 #include "constants/file.h"
 #include "constants/moves.h"
@@ -44,6 +49,17 @@
 #define MSG_MACHINES            250
 #define MSG_PROMPT_LEARN_HOW    251
 #define MSG_NO_MACHINE_MOVES    252
+#define MSG_IVS                 253
+#define MSG_EVS                 254
+#define MSG_STAT_HP             255
+#define MSG_HIDDEN_POWER        256
+#define MSG_MORE                257
+#define MSG_PROMPT_WHICH_IV     258
+#define MSG_PROMPT_WHICH_EV     259
+#define MSG_ENTER_IV            260
+#define MSG_ENTER_EV            261
+#define MSG_PROMPT_HIDDEN_POWER 262
+#define MSG_HIDDEN_POWER_CHANGED 263
 
 // natures are ordered raised stat * 5 + lowered stat, with stats in this order
 enum {
@@ -62,6 +78,9 @@ enum {
 
 void LONG_CALL BufferAbilityName(MessageFormat *msgFmt, u32 fieldno, u32 ability);
 void LONG_CALL BufferNatureName(MessageFormat *msgFmt, u32 fieldno, u32 nature);
+void LONG_CALL BufferIntegerAsString(MessageFormat *msgFmt, u32 fieldno, s32 num, u32 numDigits, u32 printingMode, BOOL whichCharset);
+void LONG_CALL BufferTypeName(MessageFormat *msgFmt, u32 fieldno, u32 type);
+void LONG_CALL BufferStatName(MessageFormat *msgFmt, u32 fieldno, u32 stat);
 
 static void PartyMonContextMenuAction_Customize(struct PartyMenu *partyMenu, int *pState);
 static void PartyMonContextMenuAction_Nature(struct PartyMenu *partyMenu, int *pState);
@@ -74,6 +93,14 @@ static void PartyMonContextMenuAction_Moves(struct PartyMenu *partyMenu, int *pS
 static void PartyMonContextMenuAction_Relearn(struct PartyMenu *partyMenu, int *pState);
 static void PartyMonContextMenuAction_Machines(struct PartyMenu *partyMenu, int *pState);
 static void PartyMonContextMenuAction_Nickname(struct PartyMenu *partyMenu, int *pState);
+#ifdef IV_EV_CUSTOMIZE
+static void PartyMonContextMenuAction_IVs(struct PartyMenu *partyMenu, int *pState);
+static void PartyMonContextMenuAction_EVs(struct PartyMenu *partyMenu, int *pState);
+static void PartyMonContextMenuAction_PickStat(struct PartyMenu *partyMenu, int *pState);
+static void PartyMonContextMenuAction_HiddenPower(struct PartyMenu *partyMenu, int *pState);
+static void PartyMonContextMenuAction_HiddenPowerMore(struct PartyMenu *partyMenu, int *pState);
+static void PartyMonContextMenuAction_SetHiddenPower(struct PartyMenu *partyMenu, int *pState);
+#endif
 
 // choices made in earlier steps of a submenu: list position -> value
 static u8 sListChoices[MAX_BUTTONS_IN_PARTY_MENU];
@@ -156,10 +183,23 @@ static void AddQuitButton(struct PartyMenu *partyMenu)
 /**
  * @brief replace the open context menu with a new list of buttons, laid out like the main context menu
  */
+#ifdef IV_EV_CUSTOMIZE
+static u8 sListDeleted; // the number entry has already closed the list and the prompt box
+#endif
+
 static void BeginList(struct PartyMenu *partyMenu, int numItems, int promptMsgId)
 {
-    PartyMenu_DeleteContextMenuAndList(partyMenu);
-    PartyMenu_PrintMessageOnWindow33(partyMenu, promptMsgId, FALSE);
+#ifdef IV_EV_CUSTOMIZE
+    if (sListDeleted) {
+        sListDeleted = FALSE;
+        ClearFrameAndWindow2(&partyMenu->windows[PARTY_MENU_WINDOW_ID_34], TRUE);
+        PartyMenu_PrintMessageOnWindow33(partyMenu, promptMsgId, TRUE);
+    } else
+#endif
+    {
+        PartyMenu_DeleteContextMenuAndList(partyMenu);
+        PartyMenu_PrintMessageOnWindow33(partyMenu, promptMsgId, FALSE);
+    }
     partyMenu->listMenuItems = ListMenuItems_New(numItems, HEAP_ID_PARTY_MENU);
     for (int i = 0; i < MAX_BUTTONS_IN_PARTY_MENU; i++) {
         sListChoices[i] = NO_CHOICE;
@@ -227,13 +267,27 @@ static void FinishWithMessage(struct PartyMenu *partyMenu, int msgId, int *pStat
 
 static void PartyMonContextMenuAction_Customize(struct PartyMenu *partyMenu, int *pState)
 {
+#ifdef IV_EV_CUSTOMIZE
+    BeginList(partyMenu, 7, MSG_PROMPT_CHANGE_WHAT);
+#else
     BeginList(partyMenu, 5, MSG_PROMPT_CHANGE_WHAT);
+#endif
     AddButton(partyMenu, MSG_NATURE, PartyMonContextMenuAction_Nature);
     AddButton(partyMenu, MSG_ABILITY, PartyMonContextMenuAction_Ability);
     AddButton(partyMenu, MSG_MOVES, PartyMonContextMenuAction_Moves);
     AddQuitButton(partyMenu); // QUIT_BUTTON_POS, the small corner button
     AddButton(partyMenu, MSG_NICKNAME, PartyMonContextMenuAction_Nickname);
+#ifdef IV_EV_CUSTOMIZE
+    AddButton(partyMenu, MSG_IVS, PartyMonContextMenuAction_IVs);
+    if (CheckScriptFlag(EV_TRAINING_FLAG)) {
+        AddButton(partyMenu, MSG_EVS, PartyMonContextMenuAction_EVs);
+        ShowList(partyMenu, 7, pState);
+    } else {
+        ShowList(partyMenu, 6, pState);
+    }
+#else
     ShowList(partyMenu, 5, pState);
+#endif
 }
 
 static int MsgForStat(struct PartyMenu *partyMenu UNUSED, u8 stat)
@@ -419,6 +473,279 @@ static void PartyMonContextMenuAction_Nickname(struct PartyMenu *partyMenu, int 
     *pState = PARTY_MENU_STATE_BEGIN_EXIT;
 }
 
+#ifdef IV_EV_CUSTOMIZE
+/*
+ * IVs and EVs (IV_EV_CUSTOMIZE): pick a stat, then enter its value like a shop's quantity: up/down change it by a
+ * small step (going past either end wraps round), left/right by a big one, A sets it, B leaves it; both go back to the
+ * stat list. IVs also have HIDDEN POWER: pick a type, and the fewest IVs change by 1 (31 <-> 30, 0 <-> 1) to give it.
+ * stats are numbered like the MON_DATA_*_IV / *_EV fields: HP, Attack, Defense, Speed, Sp. Atk, Sp. Def
+ */
+#define STAT_COUNT          6
+#define IV_STAT_SPEED       3
+#define CHOICE_HIDDEN_POWER STAT_COUNT
+#define MAX_IV              31
+#define MAX_EV_PER_STAT     252
+#define MAX_EV_TOTAL        510
+#define IV_STEP             1
+#define IV_STEP_BIG         10
+#define EV_STEP             4
+#define EV_STEP_BIG         40
+
+static u8 sEditingEVs;
+static u8 sStat;
+static u8 sHiddenPowerPage;
+static int sEntryValue, sEntryMax, sEntryOtherEVs;
+
+static int MsgForStatButton(struct PartyMenu *partyMenu UNUSED, u8 stat)
+{
+    if (stat == CHOICE_HIDDEN_POWER) {
+        return MSG_HIDDEN_POWER;
+    }
+    // MSG_STAT_ATTACK... are in nature order: Attack, Defense, Speed, Sp. Atk, Sp. Def
+    return stat == 0 ? MSG_STAT_HP : MSG_STAT_ATTACK + stat - 1;
+}
+
+static void ShowStatList(struct PartyMenu *partyMenu, int *pState)
+{
+    // in the summary's order: HP, Attack, Defense, Sp. Atk, Sp. Def, Speed
+    static const u8 stats[] = { 0, 1, 2, 4, 5, 3, CHOICE_HIDDEN_POWER };
+    int count = sEditingEVs ? STAT_COUNT : NELEMS(stats);
+    BeginList(partyMenu, count + 1, sEditingEVs ? MSG_PROMPT_WHICH_EV : MSG_PROMPT_WHICH_IV);
+    int n = AddChoiceButtons(partyMenu, stats, count, MsgForStatButton, PartyMonContextMenuAction_PickStat);
+    ShowList(partyMenu, n, pState);
+}
+
+static void PartyMonContextMenuAction_IVs(struct PartyMenu *partyMenu, int *pState)
+{
+    sEditingEVs = FALSE;
+    ShowStatList(partyMenu, pState);
+}
+
+static void PartyMonContextMenuAction_EVs(struct PartyMenu *partyMenu, int *pState)
+{
+    sEditingEVs = TRUE;
+    ShowStatList(partyMenu, pState);
+}
+
+static u32 StatField(u8 stat)
+{
+    return (sEditingEVs ? MON_DATA_HP_EV : MON_DATA_HP_IV) + stat;
+}
+
+static int EVTotal(struct PartyPokemon *pp)
+{
+    int total = 0;
+    for (int stat = 0; stat < STAT_COUNT; stat++) {
+        total += GetMonData(pp, MON_DATA_HP_EV + stat, NULL);
+    }
+    return total;
+}
+
+/**
+ * @brief expand a party menu message with the current format buffers into the prompt text buffer
+ */
+static void ExpandPrompt(struct PartyMenu *partyMenu, int msgId)
+{
+    String *template = NewString_ReadMsgData(partyMenu->msgData, msgId);
+    StringExpandPlaceholders(partyMenu->msgFormat, partyMenu->formattedStrBuf, template);
+    String_Delete(template);
+}
+
+/**
+ * @brief draw the number entry in the wide message box: "Speed IV: 31" (EVs also the total) and the keys
+ */
+static void DrawNumberEntry(struct PartyMenu *partyMenu)
+{
+    struct Window *window = &partyMenu->windows[PARTY_MENU_WINDOW_ID_34];
+    BufferStatName(partyMenu->msgFormat, 0, sStat);
+    BufferIntegerAsString(partyMenu->msgFormat, 1, sEntryValue, 3, 0, TRUE);
+    BufferIntegerAsString(partyMenu->msgFormat, 2, sEntryOtherEVs + sEntryValue, 3, 0, TRUE);
+    ExpandPrompt(partyMenu, sEditingEVs ? MSG_ENTER_EV : MSG_ENTER_IV);
+    FillWindowPixelBuffer(window, 15);
+    AddTextPrinterParameterized(window, 1, partyMenu->formattedStrBuf, 0, 0, 0xFF, NULL); // at once, no text speed
+    ScheduleWindowCopyToVram(window);
+}
+
+/**
+ * @brief the number entry, once per frame (the party menu's item-use callback state); returns the next state
+ */
+static int NumberEntry_Update(struct PartyMenu *partyMenu)
+{
+    int state = PARTY_MENU_STATE_ITEM_USE_CB;
+    int keys = gSystem.newAndRepeatedKeys;
+
+    if (gSystem.newKeys & (PAD_BUTTON_A | PAD_BUTTON_B)) {
+        if (gSystem.newKeys & PAD_BUTTON_A) {
+            struct PartyPokemon *pp = PartyMenu_GetSelectedMon(partyMenu);
+            SetMonData(pp, StatField(sStat), &sEntryValue);
+            RecalcPartyPokemonStats(pp);
+        }
+        PlaySE(SEQ_SE_DP_SELECT);
+        ShowStatList(partyMenu, &state);
+        return state;
+    }
+
+    int step = sEditingEVs ? EV_STEP : IV_STEP;
+    int big = sEditingEVs ? EV_STEP_BIG : IV_STEP_BIG;
+    int value = sEntryValue;
+    if (keys & PAD_KEY_UP) {
+        value = value >= sEntryMax ? 0 : value + step;
+    } else if (keys & PAD_KEY_DOWN) {
+        value = value <= 0 ? sEntryMax : value - step;
+    } else if (keys & PAD_KEY_RIGHT) {
+        value += big;
+    } else if (keys & PAD_KEY_LEFT) {
+        value -= big;
+    }
+    if (value > sEntryMax) {
+        value = sEntryMax;
+    }
+    if (value < 0) {
+        value = 0;
+    }
+    if (value != sEntryValue) {
+        sEntryValue = value;
+        PlaySE(SEQ_SE_DP_SELECT);
+        DrawNumberEntry(partyMenu);
+    }
+    return state;
+}
+
+static void StartNumberEntry(struct PartyMenu *partyMenu, int *pState)
+{
+    struct PartyPokemon *pp = PartyMenu_GetSelectedMon(partyMenu);
+    sEntryValue = GetMonData(pp, StatField(sStat), NULL);
+    sEntryMax = MAX_IV;
+    sEntryOtherEVs = 0;
+    if (sEditingEVs) {
+        // at most 252 in a stat and 510 in all (a Pokémon that already has more keeps what it has)
+        sEntryOtherEVs = EVTotal(pp) - sEntryValue;
+        sEntryMax = MAX_EV_TOTAL - sEntryOtherEVs;
+        if (sEntryMax > MAX_EV_PER_STAT) {
+            sEntryMax = MAX_EV_PER_STAT;
+        }
+        if (sEntryMax < sEntryValue) {
+            sEntryMax = sEntryValue;
+        }
+    }
+    ClearFrameAndWindow2(&partyMenu->windows[PARTY_MENU_WINDOW_ID_33], TRUE);
+    PartyMenu_DeleteContextMenuAndList(partyMenu);
+    sListDeleted = TRUE;
+    DrawFrameAndWindow2(&partyMenu->windows[PARTY_MENU_WINDOW_ID_34], TRUE, 0x2A, 15);
+    DrawNumberEntry(partyMenu);
+    partyMenu->itemUseCallback = NumberEntry_Update;
+    *pState = PARTY_MENU_STATE_ITEM_USE_CB;
+}
+
+static void PartyMonContextMenuAction_PickStat(struct PartyMenu *partyMenu, int *pState)
+{
+    u8 stat = SelectedChoice(partyMenu);
+    if (stat == CHOICE_HIDDEN_POWER) {
+        sHiddenPowerPage = 0;
+        PartyMonContextMenuAction_HiddenPower(partyMenu, pState);
+        return;
+    }
+    sStat = stat;
+    StartNumberEntry(partyMenu, pState);
+}
+
+/**
+ * @brief Hidden Power's type for these IVs (the game's formula: one bit from each IV)
+ */
+static u8 HiddenPowerTypeFromIVs(const u8 *ivs)
+{
+    u32 bits = 0;
+    for (int stat = 0; stat < STAT_COUNT; stat++) {
+        bits |= (ivs[stat] & 1) << stat;
+    }
+    u8 type = bits * 15 / 63 + TYPE_FIGHTING;
+    if (type >= TYPE_MYSTERY) {
+        type++;
+    }
+    return type;
+}
+
+static void GetIVs(struct PartyPokemon *pp, u8 *ivs)
+{
+    for (int stat = 0; stat < STAT_COUNT; stat++) {
+        ivs[stat] = GetMonData(pp, MON_DATA_HP_IV + stat, NULL);
+    }
+}
+
+// the 16 types Hidden Power can have, six to a page
+static const u8 sHiddenPowerTypes[] = {
+    TYPE_FIGHTING, TYPE_FLYING, TYPE_POISON, TYPE_GROUND, TYPE_ROCK, TYPE_BUG,
+    TYPE_GHOST, TYPE_STEEL, TYPE_FIRE, TYPE_WATER, TYPE_GRASS, TYPE_ELECTRIC,
+    TYPE_PSYCHIC, TYPE_ICE, TYPE_DRAGON, TYPE_DARK,
+};
+#define HIDDEN_POWER_TYPES_PER_PAGE 6
+#define HIDDEN_POWER_PAGES ((NELEMS(sHiddenPowerTypes) + HIDDEN_POWER_TYPES_PER_PAGE - 1) / HIDDEN_POWER_TYPES_PER_PAGE)
+
+static int MsgForType(struct PartyMenu *partyMenu, u8 type)
+{
+    BufferTypeName(partyMenu->msgFormat, 0, type);
+    return MSG_BUFFERED_NAME;
+}
+
+static void PartyMonContextMenuAction_HiddenPower(struct PartyMenu *partyMenu, int *pState)
+{
+    u8 ivs[STAT_COUNT];
+    GetIVs(PartyMenu_GetSelectedMon(partyMenu), ivs);
+    BufferTypeName(partyMenu->msgFormat, 0, HiddenPowerTypeFromIVs(ivs));
+    ExpandPrompt(partyMenu, MSG_PROMPT_HIDDEN_POWER);
+
+    int first = sHiddenPowerPage * HIDDEN_POWER_TYPES_PER_PAGE;
+    int count = NELEMS(sHiddenPowerTypes) - first;
+    if (count > HIDDEN_POWER_TYPES_PER_PAGE) {
+        count = HIDDEN_POWER_TYPES_PER_PAGE;
+    }
+    BeginList(partyMenu, count + 2, -1);
+    int n = AddChoiceButtons(partyMenu, &sHiddenPowerTypes[first], count, MsgForType, PartyMonContextMenuAction_SetHiddenPower);
+    AddButton(partyMenu, MSG_MORE, PartyMonContextMenuAction_HiddenPowerMore);
+    ShowList(partyMenu, n + 1, pState);
+}
+
+static void PartyMonContextMenuAction_HiddenPowerMore(struct PartyMenu *partyMenu, int *pState)
+{
+    sHiddenPowerPage = (sHiddenPowerPage + 1) % HIDDEN_POWER_PAGES;
+    PartyMonContextMenuAction_HiddenPower(partyMenu, pState);
+}
+
+static void PartyMonContextMenuAction_SetHiddenPower(struct PartyMenu *partyMenu, int *pState)
+{
+    struct PartyPokemon *pp = PartyMenu_GetSelectedMon(partyMenu);
+    u8 type = SelectedChoice(partyMenu);
+    u8 ivs[STAT_COUNT], test[STAT_COUNT];
+    int bestCost = 0x7FFF, bestFlips = 0;
+
+    // try every set of IVs to move by 1 (flipping their lowest bit); fewest changes wins, Speed only if needed
+    GetIVs(pp, ivs);
+    for (int flips = 0; flips < (1 << STAT_COUNT); flips++) {
+        int cost = 0;
+        for (int stat = 0; stat < STAT_COUNT; stat++) {
+            test[stat] = ivs[stat];
+            if (flips & (1 << stat)) {
+                test[stat] ^= 1;
+                cost += stat == IV_STAT_SPEED ? 3 : 2;
+            }
+        }
+        if (cost < bestCost && HiddenPowerTypeFromIVs(test) == type) {
+            bestCost = cost;
+            bestFlips = flips;
+        }
+    }
+    for (int stat = 0; stat < STAT_COUNT; stat++) {
+        if (bestFlips & (1 << stat)) {
+            u32 iv = ivs[stat] ^ 1;
+            SetMonData(pp, MON_DATA_HP_IV + stat, &iv);
+        }
+    }
+    RecalcPartyPokemonStats(pp);
+    BufferTypeName(partyMenu->msgFormat, 1, type);
+    FinishWithMessage(partyMenu, MSG_HIDDEN_POWER_CHANGED, pState);
+}
+#endif // IV_EV_CUSTOMIZE
+
 /**
  * @brief whether a context menu button belongs to the customize menus, which use plain white text
  */
@@ -434,7 +761,16 @@ BOOL PartyCustomizeMenu_IsCustomizeButton(u32 action)
         || action == (u32)PartyMonContextMenuAction_Moves
         || action == (u32)PartyMonContextMenuAction_Relearn
         || action == (u32)PartyMonContextMenuAction_Machines
-        || action == (u32)PartyMonContextMenuAction_Nickname;
+        || action == (u32)PartyMonContextMenuAction_Nickname
+#ifdef IV_EV_CUSTOMIZE
+        || action == (u32)PartyMonContextMenuAction_IVs
+        || action == (u32)PartyMonContextMenuAction_EVs
+        || action == (u32)PartyMonContextMenuAction_PickStat
+        || action == (u32)PartyMonContextMenuAction_HiddenPower
+        || action == (u32)PartyMonContextMenuAction_HiddenPowerMore
+        || action == (u32)PartyMonContextMenuAction_SetHiddenPower
+#endif
+        ;
 }
 
 /**

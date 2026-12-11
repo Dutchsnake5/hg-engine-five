@@ -326,13 +326,22 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
             SetMonData(mons[i], MON_DATA_POKEBALL, &ball);
         }
         if (bp->trainer_data[num].data_type & TRAINER_DATA_TYPE_IV_EV_SET) {
+#ifdef IV_EV_CUSTOMIZE
+            // trainers' Pokémon keep the IVs they were made with (IV_DEFAULT_VALUE); their EVs apply even before the
+            // player can train EVs
+            gEVLockBypass = TRUE;
+#else
             for (j = 0; j < 6; j++) {
                 SetMonData(mons[i], MON_DATA_HP_IV + j, &ivnums[j]);
             }
+#endif
 
             for (j = 0; j < 6; j++) {
                 SetMonData(mons[i], MON_DATA_HP_EV + j, &evnums[j]);
             }
+#ifdef IV_EV_CUSTOMIZE
+            gEVLockBypass = FALSE;
+#endif
         }
         if (bp->trainer_data[num].data_type & TRAINER_DATA_TYPE_NATURE_SET) {
             u32 pid = GetMonData(mons[i], MON_DATA_PERSONALITY, NULL);

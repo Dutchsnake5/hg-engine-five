@@ -413,6 +413,19 @@ struct BoxMonSubstructs {
     PokemonDataBlockD *blockD;
 };
 
+#ifdef IV_EV_CUSTOMIZE
+// set while code that may give EVs before EV training is unlocked runs (trainers' Pokémon from Trainers.c)
+u8 gEVLockBypass;
+
+/**
+ *  @brief IV_EV_CUSTOMIZE: whether EVs can't go up yet (EV_TRAINING_FLAG not set)
+ */
+static BOOL EVsLocked(void)
+{
+    return !gEVLockBypass && !CheckScriptFlag(EV_TRAINING_FLAG);
+}
+#endif
+
 /**
  *  @brief edited fields in SetBoxMonData.  can add new fields here and edit existing ones
  *
@@ -457,6 +470,22 @@ BOOL SetBoxMonData_EditedCases(struct BoxMonSubstructs *blocks, u32 field, void 
         ret = TRUE;
         break;
     }
+#ifdef IV_EV_CUSTOMIZE
+    // until EV training is unlocked an EV can be lowered (EV berries) but not raised (battles, vitamins, Power items)
+    case MON_DATA_HP_EV:
+    case MON_DATA_ATK_EV:
+    case MON_DATA_DEF_EV:
+    case MON_DATA_SPEED_EV:
+    case MON_DATA_SPATK_EV:
+    case MON_DATA_SPDEF_EV: {
+        u8 *ev = &blockA->hpEV + (field - MON_DATA_HP_EV);
+        if (*(u8 *)data < *ev || !EVsLocked()) {
+            *ev = *(u8 *)data;
+        }
+        ret = TRUE;
+        break;
+    }
+#endif
     }
     return ret;
 }
@@ -563,6 +592,17 @@ BOOL AddBoxMonData_EditedCases(struct BoxMonSubstructs *blocks, u32 field, int d
 #endif
         break;
     }
+#ifdef IV_EV_CUSTOMIZE
+    case MON_DATA_HP_EV:
+    case MON_DATA_ATK_EV:
+    case MON_DATA_DEF_EV:
+    case MON_DATA_SPEED_EV:
+    case MON_DATA_SPATK_EV:
+    case MON_DATA_SPDEF_EV:
+        // a raise before EV training is unlocked does nothing; everything else is the game's own handling
+        ret = data > 0 && EVsLocked();
+        break;
+#endif
     }
 
     return ret;
@@ -1043,6 +1083,13 @@ BOOL LONG_CALL CanUseItemOnMonInParty(struct Party *party, u16 itemID, s32 party
         return CanUseRotomCatalog(mon);
     }
 
+#ifdef IV_EV_CUSTOMIZE
+    // the vitamins do nothing until EV training is unlocked ("It won't have any effect.")
+    if (((itemID >= ITEM_HP_UP && itemID <= ITEM_CALCIUM) || itemID == ITEM_ZINC) && EVsLocked()) {
+        return FALSE;
+    }
+#endif
+
 #if defined(IMPLEMENT_LEVEL_CAP) && defined(UNCAP_CANDIES_FROM_LEVEL_CAP)
     int currentLevel = GetMonData(mon, MON_DATA_LEVEL, NULL);
     if (GetItemData(itemID, ITEM_PARAM_LEVEL_UP, heapID)) {
@@ -1321,6 +1368,9 @@ void LONG_CALL CreateBoxMonData(struct BoxPokemon *boxmon, int species, int leve
     i = ITEM_POKE_BALL;
     SetBoxMonData(boxmon, MON_DATA_POKEBALL, (u8 *)&i);
 
+#ifdef IV_EV_CUSTOMIZE
+    pow = IV_DEFAULT_VALUE;
+#endif
     if (pow <= MAX_IVS) {
         SetBoxMonData(boxmon, MON_DATA_HP_IV, (u8 *)&pow);
         SetBoxMonData(boxmon, MON_DATA_ATK_IV, (u8 *)&pow);

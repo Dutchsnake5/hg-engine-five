@@ -21,12 +21,14 @@ void __attribute__((section(".init"))) CreateTradeMon_Internal(struct PartyPokem
     nickname_flag = TRUE;
     SetMonData(mon, MON_DATA_HAS_NICKNAME, &nickname_flag);
 
+#ifndef IV_EV_CUSTOMIZE // traded Pokémon keep the IVs every new Pokémon gets
     SetMonData(mon, MON_DATA_HP_IV, &trade_dat->hpIv);
     SetMonData(mon, MON_DATA_ATK_IV, &trade_dat->atkIv);
     SetMonData(mon, MON_DATA_DEF_IV, &trade_dat->defIv);
     SetMonData(mon, MON_DATA_SPEED_IV, &trade_dat->speedIv);
     SetMonData(mon, MON_DATA_SPATK_IV, &trade_dat->spAtkIv);
     SetMonData(mon, MON_DATA_SPDEF_IV, &trade_dat->spDefIv);
+#endif
 
     SetMonData(mon, MON_DATA_COOL, &trade_dat->cool);
     SetMonData(mon, MON_DATA_BEAUTY, &trade_dat->beauty);

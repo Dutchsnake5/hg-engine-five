@@ -1813,6 +1813,11 @@ void LONG_CALL Mon_UpdateShayminForm(struct PartyPokemon *mon, int form);
 
 void LONG_CALL Daycare_GetBothBoxMonsPtr(Daycare *dayCare, struct BoxPokemon **boxmons);
 
+#ifdef IV_EV_CUSTOMIZE
+// set while trainers' EVs from Trainers.c are written, so they apply before EV training is unlocked (src/pokemon.c)
+extern u8 gEVLockBypass;
+#endif
+
 BOOL LONG_CALL CanUseItemOnPokemon(struct PartyPokemon *mon, u16 itemID, s32 moveIdx, u32 heapID);
 
 void LONG_CALL correct_zacian_zamazenta_kyurem_moves_for_form(struct PartyPokemon *param, unsigned int expected_form, int *a3);

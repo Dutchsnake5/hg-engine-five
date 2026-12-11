@@ -73,6 +73,22 @@
 // this will also make the critical capture species only count the regional dex species.
 #define CRITICAL_CAPTURE_GENERATION GEN_LATEST
 
+// IV_EV_CUSTOMIZE: IVs and EVs without grinding.
+//  - Every new Pokémon is made with IV_DEFAULT_VALUE in all six IVs (wild, gifts, eggs before they inherit from their
+//    parents, in-game trades; src/pokemon.c CreateBoxMonData). Pokémon stored before the switch keep theirs.
+//  - Trainers' Pokémon always have IV_DEFAULT_VALUE IVs, whatever Trainers.c says; their EVs follow Trainers.c.
+//  - The party menu's CUSTOMIZE > IVs (needs PARTY_MENU_CUSTOMIZE) sets each IV to anything from 0 to 31, and picks
+//    Hidden Power's type (changing as few IVs as it can, each by 1).
+//  - EVs can't go up until flag EV_TRAINING_FLAG is set (set it from a script, mid-game): no EVs from battles, and the
+//    vitamins say "It won't have any effect." EV-lowering berries still work. Once it's set, EVs work as usual and
+//    CUSTOMIZE > EVs edits them (up to 252 per stat, 510 in all).
+// Left out of battle test builds (they need the room in the always-loaded code); tests make their Pokémon with IVs 31.
+#ifndef DEBUG_BATTLE_SCENARIOS
+#define IV_EV_CUSTOMIZE
+#endif
+#define IV_DEFAULT_VALUE 31
+#define EV_TRAINING_FLAG 2607
+
 // IMPLEMENT_NEW_EV_IV_VIEWER defines whether or not pressing L, R, or Select in the pokémon summaries will display EV's, IV's, or the raw stat
 // commenting this line out disables the building of the new EV/IV viewing system
 #define IMPLEMENT_NEW_EV_IV_VIEWER
