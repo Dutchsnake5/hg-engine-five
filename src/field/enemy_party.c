@@ -454,6 +454,12 @@ BOOL LONG_CALL AddWildPartyPokemon(int inTarget, EncounterInfo *encounterInfo, s
     if (encounterInfo->isEgg == 0 && encounterInfo->ability == ABILITY_COMPOUND_EYES) {
         range = 1;
     }
+#ifdef MODERN_FIELD_ABILITIES
+    // Super Luck raises the wild held-item odds like Compound Eyes (Gen 8)
+    if (encounterInfo->isEgg == 0 && encounterInfo->ability == ABILITY_SUPER_LUCK) {
+        range = 1;
+    }
+#endif
 
     species = GetMonData(encounterPartyPokemon, MON_DATA_SPECIES, NULL);
 

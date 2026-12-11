@@ -720,6 +720,15 @@ arm9 StartMenu_HandleKeyInput_hook 0203C508 3
 0002 EncounterSlot_WildMonSlotRoll_Fishing 02247764 1
 0002 EncounterSlot_WildMonSlotRoll_RockSmash 0224779C 0
 0002 EncounterSlot_WildMonSlotRoll_Headbutt 022477C0 0
+0002 EncounterGenState_Init_Override 02248618
+#ifdef MODERN_FIELD_ABILITIES
+0002 EncounterSlot_AbilityTypeSlot_Override 02248150
+0002 EncounterRate_ApplyAbility_Override 02248190
+#endif
+arm9 EggCycles_GetStep_Override 0206CB34
+#ifdef WILD_ENCOUNTER_LISTS
+0002 WildExt_SetEncountData 02247B64
+#endif
 
 0012 GetPokemon_CheckIfTrainer_hook 2246704 0
 0012 GetPokemon_BallBlocked_hook 02247094 0

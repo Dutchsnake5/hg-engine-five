@@ -625,12 +625,20 @@ NARC_FILES += $(OTHERPOKE_NARC)
 ENCOUNTER_DIR := $(BUILD)/a037
 ENCOUNTER_NARC := $(BUILD_NARC)/encounters.narc
 ENCOUNTER_TARGET := $(FILESYS)/a/0/3/7
+ifneq ($(WILD_ENCOUNTER_LISTS),0)
+# WILD_ENCOUNTER_LISTS: data/WildEncounters.json is the source (data/Encounters.c is no longer used)
+ENCOUNTER_DEPENDENCIES := data/WildEncounters.json scripts/build_wild_encounters.py include/wild_encounters.h include/constants/encounter_tables.h
+
+$(ENCOUNTER_NARC): $(ENCOUNTER_DEPENDENCIES)
+	export CPP_CMD="$(CC) -E -P -x c"; $(PYTHON) scripts/build_wild_encounters.py encounters data/WildEncounters.json $@
+else
 ENCOUNTER_DEPENDENCIES := data/Encounters.c
 ENCOUNTER_OBJS := $(patsubst data/%.c,$(BUILD)/%.o,$(ENCOUNTER_DEPENDENCIES))
 
 $(ENCOUNTER_NARC): $(ENCOUNTER_DEPENDENCIES)
 	$(CC) $(CFLAGS) -c $(ENCOUNTER_DEPENDENCIES) -o $(ENCOUNTER_OBJS)
 	$(O2NARC) $(ENCOUNTER_OBJS) $@ -n
+endif
 
 NARC_FILES += $(ENCOUNTER_NARC)
 REQUIRED_DIRECTORIES += $(ENCOUNTER_DIR)
@@ -898,9 +906,18 @@ HEADBUTT_TARGET := $(FILESYS)/a/2/5/2
 HEADBUTT_DEPENDENCIES := data/Headbutt.c
 HEADBUTT_OBJS := $(patsubst data/%.c,build/%.o,$(HEADBUTT_DEPENDENCIES))
 
+ifneq ($(WILD_ENCOUNTER_LISTS),0)
+# WILD_ENCOUNTER_LISTS: tree positions still come from data/Headbutt.c, the Pokémon from data/WildEncounters.json
+$(HEADBUTT_NARC): $(HEADBUTT_DEPENDENCIES) data/WildEncounters.json scripts/build_wild_encounters.py include/wild_encounters.h
+	$(CC) $(CFLAGS) -c $(HEADBUTT_DEPENDENCIES) -o $(HEADBUTT_OBJS)
+	$(O2NARC) $(HEADBUTT_OBJS) $@.trees -n
+	export CPP_CMD="$(CC) -E -P -x c"; $(PYTHON) scripts/build_wild_encounters.py headbutt data/WildEncounters.json $@.trees $@
+	rm -f $@.trees
+else
 $(HEADBUTT_NARC): $(HEADBUTT_DEPENDENCIES)
 	$(CC) $(CFLAGS) -c $(HEADBUTT_DEPENDENCIES) -o $(HEADBUTT_OBJS)
 	$(O2NARC) $(HEADBUTT_OBJS) $@ -n
+endif
 
 NARC_FILES += $(HEADBUTT_NARC)
 

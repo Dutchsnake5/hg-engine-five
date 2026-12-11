@@ -286,6 +286,22 @@
 #define HEADBUTT_IGNORE_TRAINER_ID
 #define HEADBUTT_RARE_PERCENT 30
 
+// WILD_ENCOUNTER_LISTS: wild Pokémon lists of 1-32 slots with a rate per slot (percent in 0.1 steps, each list adds up
+// to 100) and a level range per slot, for walking (morning/day/night or one list all day), surfing, each rod, Rock
+// Smash and Headbutt (one list for ordinary trees, one for special trees). Source: data/WildEncounters.json (the HG
+// Pokemon Editor edits it), built into a/0/3/7 and a/2/5/2 by scripts/build_wild_encounters.py; picked in
+// src/field/encounter_check.c (WildExt_SetEncountData). Swarms, Hoenn/Sinnoh Sound and night fishing keep the share
+// of encounters they have in the original game. Needs HEADBUTT_IGNORE_TRAINER_ID. Toggling needs a full make clean.
+#define WILD_ENCOUNTER_LISTS
+
+// MODERN_FIELD_ABILITIES: abilities outside battle as in Sword/Shield (Gen 8), on top of HeartGold's own. A lead with
+// Flash Fire / Lightning Rod / Storm Drain / Harvest meets a Fire / Electric / Water / Grass Pokémon half the time (like
+// Static and Magnet Pull; also in the Safari Zone); Infiltrator halves the encounter rate (like White Smoke), Sand Veil
+// halves it in a sandstorm (Gen 4-7); a Synchronize lead always passes on its nature (was half the time); Super Luck
+// raises wild held-item odds like Compound Eyes; Steam Engine in the party hatches Eggs twice as fast, like Flame Body
+// and Magma Armor. Code: src/field/encounter_check.c, src/field/enemy_party.c, src/field/egg_cycles.c, bytereplacement.
+#define MODERN_FIELD_ABILITIES
+
 // MOVE_EFFECTIVENESS_DISPLAY shows how well each move works against the opponents while picking a move. Singles: a line
 // under the name in each move button ("Super ×2", "Resisted ×0.5", "Immune", ...). Doubles: a short "×2" / "Immune" per
 // opponent in each move button, then the full line under each opponent on the target screen. Damaging moves get a

@@ -4236,8 +4236,8 @@ extern const u8 sHoneyGatherChanceTable[10];
 BOOL BtlCmd_GenerateEndOfBattleItem(struct BattleSystem *bw, struct BattleStruct *sp)
 {
     int rnd, i, j, k;
-    u16 species, item;
-    u8 ability, lvl;
+    u16 species, item, ability;   // ability: hg-engine's go past 255 (a u8 made Teraform Zero 309 count as Pickup)
+    u8 lvl;
     struct PartyPokemon *mon;
     u32 quantityPickedUp = 0, partyIndex = 0, itemPickedUp = ITEM_NONE;
 

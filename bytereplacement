@@ -631,3 +631,10 @@ arm9 020708B0 06 E0
 # AreaDataManager_Load reads the building texture set from the manager's added field 0x8C4 (src/seasons.c)
 0001 021FBA82 28 31
 #endif
+
+#ifdef MODERN_FIELD_ABILITIES
+# a Synchronize lead always passes on its nature (Gen 8; was half the time): the "bne" after the half-the-time roll
+# becomes a nop in getWildMonNature (ov02 0x02247878) and in the shiny path of the wild Pokémon generator (0x02247988)
+0002 02247878 C0 46
+0002 02247988 C0 46
+#endif

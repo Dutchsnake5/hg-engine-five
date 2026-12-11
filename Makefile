@@ -195,6 +195,7 @@ CUSTOM_TITLE_SCENE := $(call config_enabled,CUSTOM_TITLE_SCENE)
 CUSTOM_INTRO := $(call config_enabled,CUSTOM_INTRO)
 FOREST_UI := $(call config_enabled,FOREST_UI)
 SEASONAL_MAPS := $(call config_enabled,SEASONAL_MAPS)
+WILD_ENCOUNTER_LISTS := $(call config_enabled,WILD_ENCOUNTER_LISTS)
 # the DS menu icon (FOREST_UI) and title (CUSTOM_TITLE_LOGO): scripts/build_banner.py, ds-rom builds only
 BANNER_FLAGS :=
 ifneq ($(FOREST_UI),0)
