@@ -9,7 +9,7 @@ BEGIN_TEST
     .playerParty = {
         {
             .species = SPECIES_KLEAVOR,
-            .level = 50,
+            .level = 30, // at Lv 50 the top rolls or a critical hit could knock out Blissey (330 HP), which ends the battle and hangs the next test
             .form = 0,
             .ability = ABILITY_SHEER_FORCE,
             .item = ITEM_NONE,
