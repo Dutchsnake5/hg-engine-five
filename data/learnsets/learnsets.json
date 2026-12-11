@@ -11335,11 +11335,11 @@
       },
       {
         "Level": 40,
-        "Move": "MOVE_PLAY_ROUGH"
+        "Move": "MOVE_FLARE_BLITZ"
       },
       {
-        "Level": 46,
-        "Move": "MOVE_FLARE_BLITZ"
+        "Level": 44,
+        "Move": "MOVE_PLAY_ROUGH"
       }
     ],
     "MachineMoves": [
@@ -89468,7 +89468,8 @@
       "MOVE_DRAGON_PULSE",
       "MOVE_BELCH",
       "MOVE_CROSS_CHOP",
-      "MOVE_DYNAMIC_PUNCH"
+      "MOVE_DYNAMIC_PUNCH",
+      "MOVE_GUNK_SHOT"
     ],
     "EggMoves": [
       "MOVE_MACH_PUNCH",
@@ -180531,11 +180532,11 @@
         "Move": "MOVE_STONE_EDGE"
       },
       {
-        "Level": 44,
+        "Level": 40,
         "Move": "MOVE_FLARE_BLITZ"
       },
       {
-        "Level": 46,
+        "Level": 44,
         "Move": "MOVE_DOUBLE_EDGE"
       },
       {

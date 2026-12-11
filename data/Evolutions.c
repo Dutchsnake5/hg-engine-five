@@ -14702,7 +14702,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_GIMMIGHOUL] = {
         .entries = {
-            { EVO_FORM_ARGUMENT, 999, SPECIES_GHOLDENGO },
+            { EVO_STONE, ITEM_GIMMIGHOUL_COIN, SPECIES_GHOLDENGO },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
