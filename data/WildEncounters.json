@@ -31,35 +31,44 @@
       "rates": {"walk": 20, "surf": 0, "rockSmash": 0, "oldRod": 0, "goodRod": 0, "superRod": 0},
       "walk": {
         "allDay": false,
-        "morning": [
-          {"species": "SPECIES_PIDGEY", "min": 3, "max": 3, "rate": 20},
-          {"species": "SPECIES_SENTRET", "min": 3, "max": 3, "rate": 20},
-          {"species": "SPECIES_STARLY", "min": 3, "max": 3, "rate": 10},
-          {"species": "SPECIES_BIDOOF", "min": 3, "max": 3, "rate": 10},
-          {"species": "SPECIES_LEDYBA", "min": 3, "max": 3, "rate": 10},
-          {"species": "SPECIES_SEEDOT", "min": 3, "max": 3, "rate": 10},
-          {"species": "SPECIES_SKITTY", "min": 3, "max": 3, "rate": 10},
-          {"species": "SPECIES_WURMPLE", "min": 3, "max": 3, "rate": 10}
-        ],
         "day": [
-          {"species": "SPECIES_PIDGEY", "min": 3, "max": 3, "rate": 20},
-          {"species": "SPECIES_SENTRET", "min": 3, "max": 3, "rate": 20},
+          {"species": "SPECIES_PIDGEY", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_SENTRET", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_STARLY", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_BIDOOF", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_LEDYBA", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_SEEDOT", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_SKITTY", "min": 3, "max": 3, "rate": 10},
-          {"species": "SPECIES_WURMPLE", "min": 3, "max": 3, "rate": 10}
+          {"species": "SPECIES_WURMPLE", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_PURRLOIN", "min": 3, "max": 3, "rate": 5},
+          {"species": "SPECIES_FLETCHLING", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_HOOTHOOT", "min": 3, "max": 3, "rate": 5}
+        ],
+        "morning": [
+          {"species": "SPECIES_PIDGEY", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_SENTRET", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_STARLY", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_BIDOOF", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_LEDYBA", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_SEEDOT", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_SKITTY", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_WURMPLE", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_PURRLOIN", "min": 3, "max": 3, "rate": 5},
+          {"species": "SPECIES_FLETCHLING", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_HOOTHOOT", "min": 3, "max": 3, "rate": 5}
         ],
         "night": [
-          {"species": "SPECIES_HOOTHOOT", "min": 3, "max": 3, "rate": 20},
-          {"species": "SPECIES_HOUNDOUR", "min": 3, "max": 3, "rate": 20},
+          {"species": "SPECIES_PIDGEY", "min": 3, "max": 3, "rate": 5},
+          {"species": "SPECIES_SENTRET", "min": 3, "max": 3, "rate": 5},
           {"species": "SPECIES_STARLY", "min": 3, "max": 3, "rate": 10},
-          {"species": "SPECIES_SHINX", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_BIDOOF", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_LEDYBA", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_SEEDOT", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_SKITTY", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_WURMPLE", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_PURRLOIN", "min": 3, "max": 3, "rate": 10},
-          {"species": "SPECIES_WURMPLE", "min": 3, "max": 3, "rate": 10}
+          {"species": "SPECIES_FLETCHLING", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_HOOTHOOT", "min": 3, "max": 3, "rate": 10}
         ]
       },
       "surf": [],
@@ -111,34 +120,40 @@
       "rates": {"walk": 20, "surf": 15, "rockSmash": 0, "oldRod": 75, "goodRod": 75, "superRod": 75},
       "walk": {
         "allDay": false,
-        "morning": [
-          {"species": "SPECIES_TAILLOW", "min": 3, "max": 3, "rate": 20},
-          {"species": "SPECIES_CATERPIE", "min": 3, "max": 3, "rate": 20},
-          {"species": "SPECIES_ROOKIDEE", "min": 3, "max": 3, "rate": 10},
-          {"species": "SPECIES_PIDOVE", "min": 3, "max": 3, "rate": 10},
-          {"species": "SPECIES_NYMBLE", "min": 3, "max": 3, "rate": 10},
-          {"species": "SPECIES_RATTATA", "min": 3, "max": 3, "rate": 10},
-          {"species": "SPECIES_LILLIPUP", "min": 3, "max": 3, "rate": 10},
-          {"species": "SPECIES_NINCADA", "min": 3, "max": 3, "rate": 10}
-        ],
         "day": [
-          {"species": "SPECIES_TAILLOW", "min": 3, "max": 3, "rate": 20},
-          {"species": "SPECIES_CATERPIE", "min": 3, "max": 3, "rate": 20},
+          {"species": "SPECIES_TAILLOW", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_CATERPIE", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_ROOKIDEE", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_PIDOVE", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_NYMBLE", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_RATTATA", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_LILLIPUP", "min": 3, "max": 3, "rate": 10},
-          {"species": "SPECIES_NINCADA", "min": 3, "max": 3, "rate": 10}
+          {"species": "SPECIES_NINCADA", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_SPINARAK", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_KRICKETOT", "min": 3, "max": 3, "rate": 10}
+        ],
+        "morning": [
+          {"species": "SPECIES_TAILLOW", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_CATERPIE", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_ROOKIDEE", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_PIDOVE", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_NYMBLE", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_RATTATA", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_LILLIPUP", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_NINCADA", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_SPINARAK", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_KRICKETOT", "min": 3, "max": 3, "rate": 10}
         ],
         "night": [
-          {"species": "SPECIES_TAILLOW", "min": 3, "max": 3, "rate": 20},
-          {"species": "SPECIES_SPINARAK", "min": 3, "max": 3, "rate": 20},
+          {"species": "SPECIES_TAILLOW", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_CATERPIE", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_ROOKIDEE", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_PIDOVE", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_NYMBLE", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_RATTATA", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_LILLIPUP", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_NINCADA", "min": 3, "max": 3, "rate": 10},
+          {"species": "SPECIES_SPINARAK", "min": 3, "max": 3, "rate": 10},
           {"species": "SPECIES_KRICKETOT", "min": 3, "max": 3, "rate": 10}
         ]
       },
@@ -169,31 +184,35 @@
       "rates": {"walk": 25, "surf": 15, "rockSmash": 0, "oldRod": 25, "goodRod": 50, "superRod": 75},
       "walk": {
         "allDay": false,
-        "morning": [
-          {"species": "SPECIES_ROOKIDEE", "min": 4, "max": 4, "rate": 20},
-          {"species": "SPECIES_BURMY", "min": 4, "max": 4, "rate": 20},
-          {"species": "SPECIES_BUDEW", "min": 4, "max": 4, "rate": 10},
-          {"species": "SPECIES_BELLSPROUT", "min": 4, "max": 4, "rate": 10},
-          {"species": "SPECIES_POOCHYENA", "min": 4, "max": 4, "rate": 10},
-          {"species": "SPECIES_CAPSAKID", "min": 4, "max": 4, "rate": 20},
-          {"species": "SPECIES_SPOINK", "min": 4, "max": 4, "rate": 10}
-        ],
         "day": [
-          {"species": "SPECIES_ROOKIDEE", "min": 4, "max": 4, "rate": 20},
-          {"species": "SPECIES_BURMY", "min": 4, "max": 4, "rate": 20},
+          {"species": "SPECIES_ROOKIDEE", "min": 4, "max": 4, "rate": 15},
+          {"species": "SPECIES_BURMY", "min": 4, "max": 4, "rate": 15},
           {"species": "SPECIES_BUDEW", "min": 4, "max": 4, "rate": 10},
           {"species": "SPECIES_BELLSPROUT", "min": 4, "max": 4, "rate": 10},
           {"species": "SPECIES_POOCHYENA", "min": 4, "max": 4, "rate": 10},
-          {"species": "SPECIES_CAPSAKID", "min": 4, "max": 4, "rate": 20},
-          {"species": "SPECIES_SPOINK", "min": 4, "max": 4, "rate": 10}
+          {"species": "SPECIES_CAPSAKID", "min": 4, "max": 4, "rate": 15},
+          {"species": "SPECIES_SPOINK", "min": 4, "max": 4, "rate": 10},
+          {"species": "SPECIES_SHROOMISH", "min": 4, "max": 4, "rate": 15}
+        ],
+        "morning": [
+          {"species": "SPECIES_ROOKIDEE", "min": 4, "max": 4, "rate": 15},
+          {"species": "SPECIES_BURMY", "min": 4, "max": 4, "rate": 15},
+          {"species": "SPECIES_BUDEW", "min": 4, "max": 4, "rate": 10},
+          {"species": "SPECIES_BELLSPROUT", "min": 4, "max": 4, "rate": 10},
+          {"species": "SPECIES_POOCHYENA", "min": 4, "max": 4, "rate": 10},
+          {"species": "SPECIES_CAPSAKID", "min": 4, "max": 4, "rate": 15},
+          {"species": "SPECIES_SPOINK", "min": 4, "max": 4, "rate": 10},
+          {"species": "SPECIES_SHROOMISH", "min": 4, "max": 4, "rate": 15}
         ],
         "night": [
-          {"species": "SPECIES_ROOKIDEE", "min": 4, "max": 4, "rate": 20},
-          {"species": "SPECIES_BURMY", "min": 4, "max": 4, "rate": 20},
-          {"species": "SPECIES_SHROOMISH", "min": 4, "max": 4, "rate": 20},
+          {"species": "SPECIES_ROOKIDEE", "min": 4, "max": 4, "rate": 15},
+          {"species": "SPECIES_BURMY", "min": 4, "max": 4, "rate": 15},
+          {"species": "SPECIES_BUDEW", "min": 4, "max": 4, "rate": 10},
+          {"species": "SPECIES_BELLSPROUT", "min": 4, "max": 4, "rate": 10},
           {"species": "SPECIES_POOCHYENA", "min": 4, "max": 4, "rate": 10},
-          {"species": "SPECIES_CAPSAKID", "min": 4, "max": 4, "rate": 20},
-          {"species": "SPECIES_SPOINK", "min": 4, "max": 4, "rate": 10}
+          {"species": "SPECIES_CAPSAKID", "min": 4, "max": 4, "rate": 15},
+          {"species": "SPECIES_SPOINK", "min": 4, "max": 4, "rate": 10},
+          {"species": "SPECIES_SHROOMISH", "min": 4, "max": 4, "rate": 15}
         ]
       },
       "surf": [
@@ -261,9 +280,9 @@
         "allDay": true,
         "day": [
           {"species": "SPECIES_MEDITITE", "min": 5, "max": 5, "rate": 20},
-          {"species": "SPECIES_BELLSPROUT", "min": 5, "max": 5, "rate": 30},
+          {"species": "SPECIES_BELLSPROUT", "min": 5, "max": 5, "rate": 25},
           {"species": "SPECIES_HOOTHOOT", "min": 5, "max": 5, "rate": 15},
-          {"species": "SPECIES_DUSKULL", "min": 5, "max": 5, "rate": 10},
+          {"species": "SPECIES_DUSKULL", "min": 5, "max": 5, "rate": 15},
           {"species": "SPECIES_GASTLY", "min": 5, "max": 5, "rate": 20},
           {"species": "SPECIES_DREEPY", "min": 5, "max": 5, "rate": 5}
         ]
@@ -297,8 +316,8 @@
           {"species": "SPECIES_BELLSPROUT", "min": 5, "max": 5, "rate": 10},
           {"species": "SPECIES_HOOTHOOT", "min": 5, "max": 5, "rate": 15},
           {"species": "SPECIES_DUSKULL", "min": 5, "max": 5, "rate": 10},
-          {"species": "SPECIES_GASTLY", "min": 5, "max": 5, "rate": 15},
-          {"species": "SPECIES_BRONZOR", "min": 5, "max": 5, "rate": 5},
+          {"species": "SPECIES_GASTLY", "min": 5, "max": 5, "rate": 10},
+          {"species": "SPECIES_BRONZOR", "min": 5, "max": 5, "rate": 10},
           {"species": "SPECIES_DREEPY", "min": 5, "max": 5, "rate": 5}
         ]
       },
@@ -376,14 +395,15 @@
         "allDay": true,
         "day": [
           {"species": "SPECIES_NATU", "min": 6, "max": 6, "rate": 20},
-          {"species": "SPECIES_YAMASK", "min": 6, "max": 6, "rate": 20},
+          {"species": "SPECIES_YAMASK", "min": 6, "max": 6, "rate": 19},
           {"species": "SPECIES_BALTOY", "min": 6, "max": 6, "rate": 10},
           {"species": "SPECIES_GOLETT", "min": 6, "max": 6, "rate": 10},
           {"species": "SPECIES_DARUMAKA", "min": 6, "max": 6, "rate": 10},
           {"species": "SPECIES_SMEARGLE", "min": 6, "max": 6, "rate": 10},
           {"species": "SPECIES_GROWLITHE", "min": 6, "max": 6, "rate": 10},
           {"species": "SPECIES_GIMMIGHOUL", "min": 6, "max": 6, "rate": 5},
-          {"species": "SPECIES_GIBLE", "min": 6, "max": 6, "rate": 5}
+          {"species": "SPECIES_GIBLE", "min": 6, "max": 6, "rate": 5},
+          {"species": "SPECIES_STONJOURNER", "min": 6, "max": 6, "rate": 1}
         ]
       },
       "surf": [
@@ -511,16 +531,16 @@
       "walk": {
         "allDay": true,
         "day": [
-          {"species": "SPECIES_HIPPOPOTAS", "min": 13, "max": 13, "rate": 20},
-          {"species": "SPECIES_SANDSHREW", "min": 13, "max": 13, "rate": 20},
-          {"species": "MON_WITH_FORM(SPECIES_BURMY, 1)", "min": 13, "max": 13, "rate": 10},
-          {"species": "SPECIES_WHISMUR", "min": 13, "max": 13, "rate": 10},
-          {"species": "SPECIES_JOLTIK", "min": 13, "max": 13, "rate": 10},
-          {"species": "SPECIES_NOIBAT", "min": 13, "max": 13, "rate": 10},
-          {"species": "SPECIES_TRAPINCH", "min": 13, "max": 13, "rate": 5},
-          {"species": "SPECIES_MAWILE", "min": 13, "max": 13, "rate": 5},
-          {"species": "SPECIES_BAGON", "min": 13, "max": 13, "rate": 5},
-          {"species": "SPECIES_AXEW", "min": 13, "max": 13, "rate": 5}
+          {"species": "SPECIES_HIPPOPOTAS", "min": 14, "max": 14, "rate": 20},
+          {"species": "SPECIES_SANDSHREW", "min": 14, "max": 14, "rate": 20},
+          {"species": "MON_WITH_FORM(SPECIES_BURMY, 1)", "min": 14, "max": 14, "rate": 10},
+          {"species": "SPECIES_WHISMUR", "min": 14, "max": 14, "rate": 10},
+          {"species": "SPECIES_JOLTIK", "min": 14, "max": 14, "rate": 10},
+          {"species": "SPECIES_NOIBAT", "min": 14, "max": 14, "rate": 10},
+          {"species": "SPECIES_TRAPINCH", "min": 14, "max": 14, "rate": 5},
+          {"species": "SPECIES_MAWILE", "min": 14, "max": 14, "rate": 5},
+          {"species": "SPECIES_BAGON", "min": 14, "max": 14, "rate": 5},
+          {"species": "SPECIES_AXEW", "min": 14, "max": 14, "rate": 5}
         ]
       },
       "surf": [
@@ -631,18 +651,18 @@
       "walk": {
         "allDay": true,
         "day": [
-          {"species": "SPECIES_HOPPIP", "min": 14, "max": 14, "rate": 20},
-          {"species": "SPECIES_RATTATA", "min": 15, "max": 15, "rate": 20},
-          {"species": "SPECIES_NOIBAT", "min": 14, "max": 14, "rate": 10},
-          {"species": "SPECIES_DODUO", "min": 15, "max": 15, "rate": 10},
-          {"species": "SPECIES_EKANS", "min": 14, "max": 14, "rate": 10},
-          {"species": "SPECIES_SPEAROW", "min": 14, "max": 14, "rate": 10},
-          {"species": "SPECIES_MACHOP", "min": 14, "max": 14, "rate": 5},
-          {"species": "SPECIES_MANKEY", "min": 14, "max": 14, "rate": 5},
-          {"species": "SPECIES_RHYHORN", "min": 16, "max": 16, "rate": 4},
-          {"species": "SPECIES_CASTFORM", "min": 14, "max": 14, "rate": 4},
-          {"species": "SPECIES_CASTFORM", "min": 16, "max": 16, "rate": 1},
-          {"species": "SPECIES_RHYHORN", "min": 12, "max": 12, "rate": 1}
+          {"species": "SPECIES_HOPPIP", "min": 16, "max": 16, "rate": 20},
+          {"species": "SPECIES_RATTATA", "min": 17, "max": 17, "rate": 20},
+          {"species": "SPECIES_NOIBAT", "min": 16, "max": 16, "rate": 10},
+          {"species": "SPECIES_DODUO", "min": 17, "max": 17, "rate": 10},
+          {"species": "SPECIES_EKANS", "min": 16, "max": 16, "rate": 10},
+          {"species": "SPECIES_SPEAROW", "min": 16, "max": 16, "rate": 10},
+          {"species": "SPECIES_MACHOP", "min": 16, "max": 16, "rate": 5},
+          {"species": "SPECIES_MANKEY", "min": 16, "max": 16, "rate": 5},
+          {"species": "SPECIES_RHYHORN", "min": 18, "max": 18, "rate": 4},
+          {"species": "SPECIES_CASTFORM", "min": 16, "max": 16, "rate": 4},
+          {"species": "SPECIES_CASTFORM", "min": 18, "max": 18, "rate": 1},
+          {"species": "SPECIES_RHYHORN", "min": 14, "max": 14, "rate": 1}
         ]
       },
       "surf": [],
@@ -670,16 +690,14 @@
         "allDay": true,
         "day": [
           {"species": "SPECIES_TYMPOLE", "min": 13, "max": 13, "rate": 20},
-          {"species": "SPECIES_SKORUPI", "min": 14, "max": 14, "rate": 20},
-          {"species": "SPECIES_SHELLOS", "min": 13, "max": 13, "rate": 10},
-          {"species": "SPECIES_SLOWPOKE", "min": 15, "max": 15, "rate": 10},
-          {"species": "MON_WITH_FORM(SPECIES_SHELLOS, 1)", "min": 15, "max": 15, "rate": 10},
+          {"species": "SPECIES_SKORUPI", "min": 14, "max": 14, "rate": 15},
+          {"species": "SPECIES_SHELLOS", "min": 13, "max": 13, "rate": 7.5},
+          {"species": "MON_WITH_FORM(SPECIES_SHELLOS, 1)", "min": 15, "max": 15, "rate": 7.5},
           {"species": "SPECIES_WOOBAT", "min": 15, "max": 15, "rate": 10},
-          {"species": "SPECIES_SLOWPOKE", "min": 14, "max": 14, "rate": 5},
-          {"species": "SPECIES_GRIMER", "min": 15, "max": 15, "rate": 5},
-          {"species": "SPECIES_HONEDGE", "min": 15, "max": 15, "rate": 4},
-          {"species": "SPECIES_GRIMER", "min": 16, "max": 16, "rate": 5},
-          {"species": "SPECIES_HONEDGE", "min": 16, "max": 16, "rate": 1}
+          {"species": "SPECIES_SLOWPOKE", "min": 15, "max": 15, "rate": 20},
+          {"species": "SPECIES_GRIMER", "min": 15, "max": 15, "rate": 10},
+          {"species": "SPECIES_HONEDGE", "min": 15, "max": 15, "rate": 5},
+          {"species": "SPECIES_SHELLOS", "min": 15, "max": 15, "rate": 5}
         ]
       },
       "surf": [
@@ -769,43 +787,24 @@
       "name": "ENCDATA_D36R0101_ILEX_FOREST",
       "rates": {"walk": 5, "surf": 15, "rockSmash": 0, "oldRod": 25, "goodRod": 50, "superRod": 75},
       "walk": {
-        "allDay": false,
-        "morning": [
-          {"species": "SPECIES_WEEDLE", "min": 15, "max": 15, "rate": 20},
-          {"species": "SPECIES_VENIPEDE", "min": 15, "max": 15, "rate": 20},
-          {"species": "SPECIES_FOONGUS", "min": 15, "max": 15, "rate": 10},
-          {"species": "SPECIES_BUNEARY", "min": 15, "max": 15, "rate": 10},
-          {"species": "SPECIES_PHANTUMP", "min": 15, "max": 15, "rate": 10},
-          {"species": "SPECIES_PARAS", "min": 15, "max": 15, "rate": 10},
-          {"species": "SPECIES_KARRABLAST", "min": 15, "max": 15, "rate": 5},
-          {"species": "SPECIES_APPLIN", "min": 15, "max": 15, "rate": 5},
-          {"species": "SPECIES_FARFETCHD", "min": 15, "max": 15, "rate": 5},
-          {"species": "SPECIES_ZORUA", "min": 15, "max": 15, "rate": 5}
-        ],
+        "allDay": true,
         "day": [
-          {"species": "SPECIES_WEEDLE", "min": 15, "max": 15, "rate": 20},
-          {"species": "SPECIES_VENIPEDE", "min": 15, "max": 15, "rate": 20},
+          {"species": "SPECIES_WEEDLE", "min": 15, "max": 15, "rate": 10},
+          {"species": "SPECIES_VENIPEDE", "min": 15, "max": 15, "rate": 10},
           {"species": "SPECIES_FOONGUS", "min": 15, "max": 15, "rate": 10},
-          {"species": "SPECIES_BUNEARY", "min": 15, "max": 15, "rate": 10},
-          {"species": "SPECIES_PHANTUMP", "min": 15, "max": 15, "rate": 10},
+          {"species": "SPECIES_BUNEARY", "min": 15, "max": 15, "rate": 7.5},
+          {"species": "SPECIES_PHANTUMP", "min": 15, "max": 15, "rate": 7.5},
           {"species": "SPECIES_PARAS", "min": 15, "max": 15, "rate": 10},
           {"species": "SPECIES_KARRABLAST", "min": 15, "max": 15, "rate": 5},
           {"species": "SPECIES_APPLIN", "min": 15, "max": 15, "rate": 5},
           {"species": "SPECIES_FARFETCHD", "min": 15, "max": 15, "rate": 5},
-          {"species": "SPECIES_ZORUA", "min": 15, "max": 15, "rate": 5}
-        ],
-        "night": [
-          {"species": "SPECIES_WEEDLE", "min": 15, "max": 15, "rate": 20},
-          {"species": "SPECIES_VENIPEDE", "min": 15, "max": 15, "rate": 20},
-          {"species": "SPECIES_FOONGUS", "min": 15, "max": 15, "rate": 10},
-          {"species": "SPECIES_CROAGUNK", "min": 15, "max": 15, "rate": 10},
-          {"species": "SPECIES_ZORUA", "min": 15, "max": 15, "rate": 10},
-          {"species": "SPECIES_PARAS", "min": 15, "max": 15, "rate": 10},
+          {"species": "SPECIES_ZORUA", "min": 15, "max": 15, "rate": 5},
+          {"species": "SPECIES_CROAGUNK", "min": 15, "max": 15, "rate": 7.5},
           {"species": "SPECIES_SHELMET", "min": 15, "max": 15, "rate": 5},
-          {"species": "SPECIES_PUMPKABOO", "min": 15, "max": 15, "rate": 5},
-          {"species": "SPECIES_MURKROW", "min": 15, "max": 15, "rate": 4},
-          {"species": "MON_WITH_FORM(SPECIES_PUMPKABOO, 1)", "min": 15, "max": 15, "rate": 4},
-          {"species": "MON_WITH_FORM(SPECIES_PUMPKABOO, 2)", "min": 15, "max": 15, "rate": 1},
+          {"species": "SPECIES_PUMPKABOO", "min": 15, "max": 15, "rate": 2},
+          {"species": "SPECIES_MURKROW", "min": 15, "max": 15, "rate": 5},
+          {"species": "MON_WITH_FORM(SPECIES_PUMPKABOO, 1)", "min": 15, "max": 15, "rate": 3},
+          {"species": "MON_WITH_FORM(SPECIES_PUMPKABOO, 2)", "min": 15, "max": 15, "rate": 1.5},
           {"species": "MON_WITH_FORM(SPECIES_PUMPKABOO, 3)", "min": 15, "max": 15, "rate": 1}
         ]
       },
@@ -2760,14 +2759,14 @@
       "walk": {
         "allDay": true,
         "day": [
-          {"species": "SPECIES_GEODUDE", "min": 4, "max": 4, "rate": 20},
-          {"species": "SPECIES_ZUBAT", "min": 4, "max": 4, "rate": 20},
+          {"species": "SPECIES_GEODUDE", "min": 4, "max": 4, "rate": 15},
+          {"species": "SPECIES_ZUBAT", "min": 4, "max": 4, "rate": 15},
           {"species": "SPECIES_DRILBUR", "min": 4, "max": 4, "rate": 10},
           {"species": "SPECIES_DUNSPARCE", "min": 4, "max": 4, "rate": 10},
           {"species": "SPECIES_ROGGENROLA", "min": 4, "max": 4, "rate": 10},
           {"species": "SPECIES_ROLYCOLY", "min": 4, "max": 4, "rate": 10},
-          {"species": "SPECIES_ARON", "min": 4, "max": 4, "rate": 5},
-          {"species": "SPECIES_NOSEPASS", "min": 4, "max": 4, "rate": 5},
+          {"species": "SPECIES_ARON", "min": 4, "max": 4, "rate": 10},
+          {"species": "SPECIES_NOSEPASS", "min": 4, "max": 4, "rate": 10},
           {"species": "SPECIES_BERGMITE", "min": 4, "max": 4, "rate": 5},
           {"species": "SPECIES_DEINO", "min": 4, "max": 4, "rate": 5}
         ]
